@@ -19,4 +19,27 @@
       if (a.dataset.loai) sessionStorage.setItem('loai', a.dataset.loai);
     } catch {}
   });
+
+  // nút lên đầu trang, nằm trên nút Zalo: cuộn xuống thì hiện, về tới đầu trang thì ẩn
+  const len = document.createElement('a');
+  len.className = 'len-dau'; len.href = '#dau-trang'; len.setAttribute('aria-label', 'Lên đầu trang');
+  len.innerHTML = '<svg class="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
+  document.querySelector('.noi').prepend(len);
+  const xem = () => len.classList.toggle('hien', scrollY > 40);
+  addEventListener('scroll', xem, { passive: true });
+  // bấm thì cuộn mượt lên trong khoảng nửa giây; người xem tự cuộn hay chạm thì thôi
+  let cuon = 0;
+  const thoi = () => cancelAnimationFrame(cuon);
+  len.addEventListener('click', (e) => {
+    e.preventDefault(); thoi();
+    const tu = scrollY, luc = performance.now();
+    const buoc = (gio) => {
+      const t = Math.min(1, Math.max(0, (gio - luc) / 550));
+      scrollTo({ top: tu * (1 - t) ** 3, behavior: 'instant' });
+      if (t < 1) cuon = requestAnimationFrame(buoc);
+    };
+    cuon = requestAnimationFrame(buoc);
+  });
+  for (const viec of ['wheel', 'touchstart', 'keydown']) addEventListener(viec, thoi, { passive: true });
+  xem();
 }
