@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặt hàng, liên hệ | Enzylight</title>
+<meta name="description" content="Đặt mua lẻ, làm đại lý hoặc mời Enzylight tới sự kiện. 239 Lê Lợi, Hoà Phú 3, xã An Châu, tỉnh An Giang.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/trang-chu.css">
+<link rel="stylesheet" href="css/trang-con.css">
+<link rel="stylesheet" href="css/menu.css">
+</head>
+<body id="dau-trang">
+<a class="skip" href="#noi-dung">Tới nội dung chính</a>
+<div class="tren">
+  <span>Công ty TNHH TMDV Quốc Tế Agriculture Hitech-USA</span>
+  <span class="khau">“Công nghệ sạch vì sức khoẻ”</span>
+  <a href="tel:0919506676">Hotline: 0919.506.676</a>
+</div>
+<header>
+  <a class="logo" href="index.html"><img src="img/logo.png" alt="Enzylight, về trang chủ" width="102" height="80"></a>
+  <nav id="menu" aria-label="Menu chính">
+    <a href="gioi-thieu.html">Giới thiệu</a>
+    <div class="co-con">
+      <a href="san-pham.html">Sản phẩm</a>
+      <button class="mo-con" type="button" aria-label="Mở danh mục sản phẩm" aria-expanded="false" aria-controls="menu-con"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+      <div class="menu-con" id="menu-con">
+        <a href="thu-vien-anh.html">Tất cả sản phẩm</a>
+        <a href="thu-vien-anh.html#loai-rua-chen">Nước rửa chén</a>
+        <a href="thu-vien-anh.html#loai-rua-thuc-pham">Nước rửa thực phẩm</a>
+      </div>
+    </div>
+    <a href="cach-dung.html">Cách dùng</a>
+    <a href="su-kien.html">Sự kiện</a>
+  </nav>
+  <a class="btn" href="lien-he.html">Đặt hàng</a>
+  <button class="mo-menu" id="mo-menu" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="menu"><svg class="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</header>
+
+<main id="noi-dung">
+<section class="dat" id="dat-hang">
+  <div>
+    <h1>Liên hệ Enzylight để được tư vấn sản phẩm phù hợp</h1>
+    <p>Đại lý nhận đơn từ hai thùng, có bảng giá riêng cho cửa hàng thực phẩm sạch và bếp ăn tập thể.</p>
+    <a class="so-goi" href="tel:0919506676">0919.506.676</a>
+    <p>Thứ hai đến thứ bảy, 7g30 đến 17g00<br>239 Lê Lợi, Hoà Phú 3, xã An Châu, tỉnh An Giang</p>
+    <p>Bán tại xưởng, giao trong tỉnh, gửi xe khách đi các tỉnh miền Tây.</p>
+  </div>
+  <form id="don" novalidate>
+    <fieldset><legend>Bạn cần gì?</legend>
+      <label class="chon"><input type="radio" name="loai" id="l1" value="Mua lẻ" checked><span>Mua lẻ</span></label>
+      <label class="chon"><input type="radio" name="loai" id="l2" value="Làm đại lý"><span>Làm đại lý</span></label>
+      <label class="chon"><input type="radio" name="loai" id="l3" value="Mời sự kiện"><span>Mời sự kiện</span></label>
+    </fieldset>
+    <div class="doi">
+      <div><label for="sl1">Chai rửa chén</label><input id="sl1" type="number" min="0" max="999" value="1" inputmode="numeric"></div>
+      <div><label for="sl2">Chai rửa thực phẩm</label><input id="sl2" type="number" min="0" max="999" value="1" inputmode="numeric"></div>
+    </div>
+    <label for="ten">Tên của bạn</label><input id="ten" autocomplete="name">
+    <label for="sdt">Số điện thoại</label><input id="sdt" type="tel" autocomplete="tel">
+    <p class="loi" id="loi" role="alert"></p>
+    <label for="ghi">Lời nhắn (không bắt buộc)</label><textarea id="ghi" rows="3"></textarea>
+    <button class="btn" type="submit">Soạn yêu cầu</button>
+    <div id="xong" hidden>
+      <p><b>Yêu cầu đã soạn xong, chưa gửi đi.</b> Sao chép rồi nhắn tới 0919.506.676.</p>
+      <pre id="tin"></pre>
+      <button class="btn trang" type="button" id="chep">Sao chép</button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="ft">
+    <div>
+      <div class="ft-cty"><img src="img/logo.png" alt="Enzylight" width="153" height="120" loading="lazy"><div><h2>Công ty TNHH TMDV Quốc&nbsp;Tế Agriculture Hitech&#8209;USA</h2><p>“Công nghệ sạch vì sức khoẻ”</p></div></div>
+      <p>239 Lê Lợi, Hoà Phú 3, xã&nbsp;An&nbsp;Châu, tỉnh&nbsp;An&nbsp;Giang</p>
+      <a class="ft-so" href="tel:0919506676">Hotline: 0919.506.676</a>
+    </div>
+    <nav aria-label="Menu chân trang">
+      <h3>Danh mục</h3>
+      <a href="nuoc-rua-chen.html">Nước rửa chén</a>
+      <a href="nuoc-rua-thuc-pham.html">Nước rửa thực phẩm</a>
+      <a href="cach-dung.html">Cách dùng</a>
+      <a href="gioi-thieu.html">Giới thiệu</a>
+      <a href="su-kien.html">Sự kiện</a>
+      <a href="lien-he.html">Đặt hàng</a>
+    </nav>
+    <div class="ft-goi">
+      <h3>Liên hệ</h3>
+      <p>Liên hệ Enzylight để được tư vấn sản phẩm phù hợp</p>
+      <a class="btn sang" href="lien-he.html">Đặt hàng</a>
+    </div>
+  </div>
+  <div class="ft-cuoi"><p>© 2026 Công ty TNHH TMDV Quốc Tế Agriculture Hitech-USA</p><a href="#dau-trang">↑ Đầu trang</a></div>
+</footer>
+<div class="noi">
+  <a class="zalo" href="https://zalo.me/0919506676" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
+  <a href="tel:0919506676" aria-label="Gọi 0919.506.676"><svg class="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+</div>
+<script src="js/chung.js"></script>
+<script src="js/dat-hang.js"></script>
+</body>
+</html>
