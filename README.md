@@ -31,7 +31,7 @@ Khi đưa lên mạng, đặt `NEXT_PUBLIC_SITE_URL` là tên miền thật đ�
 | Mẫu chai, giá, ảnh | Trang quản trị `/admin` |
 | Nội dung hai trang chi tiết | `src/content/detail.json` |
 | Bài viết | Trang quản trị `/admin` |
-| Giao diện | `src/styles/` |
+| Giao diện | Class Tailwind ngay trong `src/components/` và `src/app/`; hiệu ứng và kiểu dùng chung ở `src/styles/` |
 
 `src/content/products.json` và `articles.json` giờ chỉ dùng để nạp dữ liệu ban đầu.
 

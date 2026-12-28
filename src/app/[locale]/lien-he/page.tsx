@@ -18,15 +18,15 @@ export default function Page({ params }: PageProps<"/[locale]">) {
   return (
     <div className="trang-con">
       <main id="noi-dung">
-        <section className="dat" id="dat-hang">
-          <div>
-            <h1>
+        <section id="dat-hang" className="grid grid-cols-2 items-start gap-x-[6vw] gap-y-10 pt-[clamp(40px,5vw,72px)] max-[821px]:grid-cols-[minmax(0,1fr)]">
+          <div className="grid justify-items-start gap-[22px]">
+            <h1 className="text-[clamp(36px,4.4vw,62px)]">
               {t("lien_he_enzylight_de_duoc_tu")}
             </h1>
             <p>
               {t("dai_ly_nhan_don_tu_hai")}
             </p>
-            <a className="so-goi" href="tel:0919506676">
+            <a className="text-[clamp(36px,4.2vw,60px)] leading-[1.1] font-bold tracking-[-.02em] whitespace-nowrap text-la no-underline" href="tel:0919506676">
               {"0919.506.676"}
             </a>
             <p>
