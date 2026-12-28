@@ -2,10 +2,10 @@
 const $ = (id) => document.getElementById(id);
 /* ---------- Điền sẵn chai hoặc nhu cầu đã chọn ở trang khác ---------- */
 try {
-  const o = sessionStorage.getItem('chai'), l = sessionStorage.getItem('loai');
-  if (o === 'sl1' || o === 'sl2') for (const id of ['sl1', 'sl2']) $(id).value = id === o ? 1 : 0;
+  const o = sessionStorage.getItem('chai'), l = sessionStorage.getItem('loai'), so = +sessionStorage.getItem('so') || 1;
+  if (['sl1', 'sl2', 'hai'].includes(o)) for (const id of ['sl1', 'sl2']) $(id).value = o === 'hai' || id === o ? so : 0;
   for (const r of document.querySelectorAll('[name=loai]')) if (r.value === l) r.checked = true;
-  sessionStorage.removeItem('chai'); sessionStorage.removeItem('loai');
+  sessionStorage.removeItem('chai'); sessionStorage.removeItem('loai'); sessionStorage.removeItem('so');
 } catch {}
 
 /* ---------- Soạn yêu cầu ---------- */

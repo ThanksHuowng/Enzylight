@@ -34,10 +34,51 @@ header .btn{min-height:46px;padding-inline:24px}
 .mo-menu{display:none;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#edf3ea;color:var(--dam);cursor:pointer}
 .mo-menu svg{width:24px}
 
-.mo-dau{display:grid;grid-template-columns:minmax(0,1fr) 46%}
-.mo-dau>div{display:grid;align-content:center;justify-items:start;gap:28px;padding:48px 5vw 64px var(--le)}
-.mo-dau p{font-size:clamp(17px,1.4vw,20px)}
-.mo-dau img{width:100%;height:clamp(520px,54vw,780px);object-fit:cover;object-position:50% 0;border-radius:0 0 0 clamp(60px,9vw,140px)}
+.mo-dau{display:grid;grid-template-columns:minmax(0,1fr) 40%}
+.mo-dau>div:first-child{display:grid;align-content:start;justify-items:start;gap:28px;padding:32px 5vw 40px var(--le)}
+.mo-dau p{font-size:clamp(17px,1.4vw,20px);text-wrap:balance}
+.md-anh{position:relative;overflow:hidden;min-height:clamp(440px,min(42vw,100svh - 118px),620px);border-radius:0 0 0 clamp(60px,9vw,140px)}
+.md-anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:0}
+.md-anh .hien{z-index:1;opacity:1;animation:hien-anh .9s ease-out}
+.md-anh .cu{opacity:1}
+.md-anh img+img{object-position:50% 5%}
+.md-chon{display:flex;flex-wrap:wrap;gap:0 28px}
+.md-chon button{min-height:48px;padding:0;border:0;background:none;color:#66756b;font:500 18px "Roboto",system-ui,sans-serif;cursor:pointer}
+.md-chon button:hover,.md-chon [aria-pressed=true]{color:var(--la)}
+.md-chon [aria-pressed=true]{font-weight:700}
+/* nhịp 6 giây để tự đổi, không hiện gì trên màn hình */
+.md-chon.tu-chay [aria-pressed=true]{animation:dem 6s linear}
+@media(hover:hover){.mo-dau:hover .tu-chay [aria-pressed=true]{animation-play-state:paused}}
+.md-o{display:grid}
+.md-y{grid-area:1/1;display:grid;align-content:start;justify-items:start;gap:28px;visibility:hidden}
+.md-y.hien{visibility:visible;animation:hien-chu .6s ease-out}
+.md-y h1,.md-y h2{font-size:clamp(38px,5.2vw,90px);line-height:1.14}
+@keyframes hien-anh{from{opacity:0;transform:scale(1.05)}}
+@keyframes hien-chu{from{opacity:0;transform:translateY(14px)}}
+@keyframes dem{from{opacity:1}}
+
+.so-lieu{padding:clamp(32px,3.6vw,52px) var(--le)}
+.so-lieu ul{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px 32px}
+.so-lieu b{display:block;color:var(--la);font-size:clamp(26px,2.6vw,38px);line-height:1.2;letter-spacing:-.015em}
+.so-lieu span{display:block;margin-top:6px;color:var(--phu)}
+.duoc{display:grid;gap:8px;margin-bottom:8px}
+.duoc li{position:relative;padding-left:30px}
+.duoc li::before{content:"";position:absolute;left:3px;top:.42em;width:15px;height:8px;border:solid var(--cam);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+
+.ruoc{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 5vw;padding-left:var(--le);background:#e3eedf}
+.ruoc>div:first-child{display:grid;justify-items:start;gap:22px;padding-block:clamp(48px,6vw,88px)}
+.ruoc p{color:var(--chu)}
+.ruoc-chai{--cao:clamp(320px,34vw,500px);align-self:end;display:flex;justify-content:center;height:var(--cao);padding-right:5vw}
+.ruoc-chai img{width:auto;max-width:none;height:100%}
+.ruoc.toi .ruoc-chai img{animation:nho-len .8s cubic-bezier(.2,.8,.3,1) backwards}
+.ruoc.toi span+span img{animation-delay:.15s}
+@keyframes nho-len{from{opacity:0;transform:translateY(35%)}}
+/* trỏ chuột vào khung: hai chai nhún lên rồi lắc nhẹ, chai sau chậm hơn chai trước một nhịp */
+.ruoc-chai span{flex:none;display:block;height:135%;margin-inline:calc(var(--cao)*-.24);transform-origin:50% 75%}
+.ruoc-chai span+span{margin-top:5%}
+.ruoc.nhun span{animation:nhun .95s ease-in-out}
+.ruoc.nhun span+span{animation-delay:.14s}
+@keyframes nhun{20%{transform:translateY(-3.5%) rotate(-6deg)}45%{transform:translateY(0) rotate(5deg)}65%{transform:translateY(-2%) rotate(-3deg)}85%{transform:rotate(1.5deg)}}
 
 .lau{overflow:hidden;display:grid;grid-template-columns:minmax(0,700px) minmax(0,380px);justify-content:center;align-items:center;gap:clamp(40px,6vw,96px);padding:clamp(56px,7vw,104px) var(--le);background:var(--dam);color:#fff}
 .lau p{min-height:3.2em;color:#fff;text-wrap:balance}
@@ -146,7 +187,6 @@ footer a:hover{text-decoration:underline}
 .ft-so{display:inline-flex;align-items:center;min-height:36px;color:inherit;text-decoration:none;white-space:nowrap}
 .ft-goi .btn{min-height:44px;margin-top:18px;padding-inline:24px}.ft-goi .btn:hover{text-decoration:none}
 .ft-cuoi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-inline:var(--le);padding:18px 80px 24px 0;border-top:1px solid rgba(255,255,255,.18);font-size:14px}
-.ft-cuoi a{color:#fff;font-weight:700;text-decoration:none}
 .noi{position:fixed;right:20px;bottom:20px;z-index:30;display:grid;gap:10px}
 .noi a{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;color:var(--la);font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .noi .zalo{position:relative;background:#0068ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath fill='%23fff' d='M17 12h16a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H21l-6 3 1-3.500a5 5 0 0 1-4-4.500V17a5 5 0 0 1 5-5z'/%3E%3C/svg%3E") center/100%;color:#0068ff;font-size:11px;letter-spacing:-.2px}
@@ -183,8 +223,11 @@ img.tach{object-fit:contain;object-position:50% 50%;background:radial-gradient(e
  .nhom ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}.nhom-dau{grid-template-columns:minmax(0,1fr)}
  .tren span{display:none}.tren{justify-content:center}
  .mo-dau,.sp,.ba{grid-template-columns:minmax(0,1fr)}
- .mo-dau>div{padding:28px var(--le) 36px;gap:22px}
- .mo-dau img{height:auto;aspect-ratio:1/1.12}
+ .mo-dau>div:first-child{padding:16px var(--le) 36px;gap:22px}
+ .md-anh{min-height:0;aspect-ratio:1/1.12}
+ .md-y{gap:20px}
+ .so-lieu ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ruoc{grid-template-columns:minmax(0,1fr);padding-inline:var(--le)}.ruoc>div:first-child{padding-bottom:12px}
  .sp-chu,.sp article+article .sp-chu{padding:24px var(--le) 52px}
  .sp article:last-child .sp-chu{padding-bottom:0}
  .ba{gap:40px}

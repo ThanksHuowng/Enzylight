@@ -38,13 +38,38 @@
 </header>
 
 <main id="noi-dung">
-<section class="mo-dau">
+<section class="mo-dau" id="mo-dau">
   <div>
-    <h1>Dầu mỡ gặp enzyme là trôi.</h1>
-    <p>Nanozyme là nước rửa hữu cơ sinh học từ enzyme cam, chanh, tắc. Không dùng chất tẩy công nghiệp.</p>
-    <div class="nut"><a class="btn" href="san-pham.html">Xem sản phẩm</a><a class="chu-link" href="#thu-lau">Thử lau một chiếc đĩa</a></div>
+    <div class="md-chon" role="group" aria-label="Chọn dòng nước rửa">
+      <button type="button" aria-pressed="true">Rửa chén</button>
+      <button type="button" aria-pressed="false">Rửa thực phẩm</button>
+    </div>
+    <div class="md-o">
+      <div class="md-y hien">
+        <h1>Dầu mỡ gặp enzyme là trôi.</h1>
+        <p>Nước rửa chén Nanozyme ủ từ cam, chanh, tắc. Không dùng chất tẩy công nghiệp.</p>
+        <div class="nut"><a class="btn" href="lien-he.html" data-chon="sl1">Đặt chai rửa chén</a><a class="chu-link" href="#thu-lau">Thử lau một chiếc đĩa</a></div>
+      </div>
+      <div class="md-y">
+        <h2>Rau củ sạch,<br>cá thịt hết tanh.</h2>
+        <p>Nước rửa thực phẩm Nanozyme để ngâm rửa rau, củ, trái cây, thịt và cá trước khi nấu.</p>
+        <div class="nut"><a class="btn" href="lien-he.html" data-chon="sl2">Đặt chai rửa thực phẩm</a><a class="chu-link" href="cach-dung.html">Xem cách ngâm rửa</a></div>
+      </div>
+    </div>
   </div>
-  <img src="img/rua-chen-2.webp" alt="Chai nước rửa chén Nanozyme trên bàn bếp, cạnh cam và tắc" width="896" height="1200">
+  <div class="md-anh">
+    <img class="hien" src="img/rua-chen-2.webp" alt="Chai nước rửa chén Nanozyme trên bàn bếp, cạnh cam và tắc" width="896" height="1200">
+    <img src="img/rua-thuc-pham-6.webp" alt="Chai nước rửa thực phẩm Nanozyme cạnh giỏ rau củ và khay cá" width="896" height="1200">
+  </div>
+</section>
+
+<section class="so-lieu" aria-label="Nanozyme qua vài con số">
+  <ul>
+    <li><b>1 lần bơm</b><span>rửa khoảng mười chén đĩa</span></li>
+    <li><b>3 phút</b><span>ngâm rau lá rồi tráng sạch</span></li>
+    <li><b>340ml</b><span>mỗi chai, có sẵn vòi bơm</span></li>
+    <li><b>An Giang</b><span>ủ từ vỏ cam, chanh, tắc miền Tây</span></li>
+  </ul>
 </section>
 
 <section class="lau" id="thu-lau">
@@ -94,6 +119,7 @@
     <div class="sp-chu">
       <h3>Nước rửa chén</h3>
       <p>Cho chén đĩa, ly tách, nồi chảo nhiều dầu mỡ, bình sữa và hộp đựng thức ăn.</p>
+      <ul class="duoc"><li>Ít bọt nên tráng nhanh, đỡ tốn nước</li><li>Không để lại màng trơn trên ly thủy tinh</li><li>Chỉ có mùi tinh dầu vỏ cam và tắc</li></ul>
       <div class="nut"><a class="btn" href="lien-he.html" data-chon="sl1">Đặt chai này</a><a class="chu-link" href="nuoc-rua-chen.html" aria-label="Xem chi tiết nước rửa chén">Xem chi tiết</a></div>
     </div>
   </article>
@@ -101,7 +127,8 @@
     <a href="nuoc-rua-thuc-pham.html" tabindex="-1" aria-hidden="true"><img class="tach" src="img/tach/rua-thuc-pham-1.webp" alt="" width="900" height="1200" loading="lazy"></a>
     <div class="sp-chu">
       <h3>Nước rửa thực phẩm</h3>
-      <p>Ngâm rửa rau, củ, trái cây, thịt và cá trước khi nấu, khử mùi tanh.</p>
+      <p>Cho rau lá, củ quả, trái cây, thịt và cá trước khi nấu, thay cho ngâm muối hay chà chanh.</p>
+      <ul class="duoc"><li>Rau lá ngâm 3 phút, củ quả cứng 5 phút</li><li>Khử mùi tanh của cá và thịt sống</li><li>Không để lại vị lạ sau khi nấu</li></ul>
       <div class="nut"><a class="btn" href="lien-he.html" data-chon="sl2">Đặt chai này</a><a class="chu-link" href="nuoc-rua-thuc-pham.html" aria-label="Xem chi tiết nước rửa thực phẩm">Xem chi tiết</a></div>
     </div>
   </article>
@@ -152,6 +179,15 @@
   <li><a href="su-kien.html"><h3>Sự kiện</h3><p>Phiên chợ xanh thứ bảy và buổi hướng dẫn hằng tháng.</p><svg class="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
   </ul>
 </section>
+
+<section class="ruoc" id="ruoc">
+  <div>
+    <h2>Rước cả hai chai về bếp</h2>
+    <p>Một chai cho chén đĩa, một chai cho rau củ và cá thịt. Chưa biết chọn mẫu nào thì nhắn Zalo, Enzylight tư vấn cho bạn.</p>
+    <div class="nut"><a class="btn" href="lien-he.html" data-chon="hai">Đặt hàng</a><a class="chu-link" href="https://zalo.me/0919506676" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a></div>
+  </div>
+  <div class="ruoc-chai" aria-hidden="true"><span><img src="img/tach/rua-chen-2.webp" alt="" width="900" height="1200" loading="lazy"></span><span><img src="img/tach/rua-thuc-pham-3.webp" alt="" width="900" height="1200" loading="lazy"></span></div>
+</section>
 </main>
 
 <footer>
@@ -176,7 +212,7 @@
       <a class="btn sang" href="lien-he.html">Đặt hàng</a>
     </div>
   </div>
-  <div class="ft-cuoi"><p>© 2026 Công ty TNHH TMDV Quốc Tế Agriculture Hitech-USA</p><a href="#dau-trang">↑ Đầu trang</a></div>
+  <div class="ft-cuoi"><p>© 2026 Công ty TNHH TMDV Quốc Tế Agriculture Hitech-USA</p></div>
 </footer>
 <div class="noi">
   <a class="zalo" href="https://zalo.me/0919506676" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
