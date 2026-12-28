@@ -1,16 +1,13 @@
-import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import articles from "@/content/articles.json";
+import type { Article } from "@/lib/content";
 
-export function ArticleCard({ slug, heading: Heading }: { slug: string; heading: "h2" | "h3" }) {
-  const t = useTranslations("site");
-  const a = articles.find((x) => x.slug === slug)!;
+export function ArticleCard({ article: a, heading: Heading }: { article: Article; heading: "h2" | "h3" }) {
   return (
     <li>
       <Link href={`/bai-viet/${a.slug}`}>
-        <img src={a.image.src} alt={t(a.cardAlt)} width={896} height={1200} loading="lazy" />
-        <Heading>{t(a.title)}</Heading>
-        <p>{t(a.summary)}</p>
+        <img src={a.image} alt={a.imageAlt} width={896} height={1200} loading="lazy" />
+        <Heading>{a.title}</Heading>
+        <p>{a.summary}</p>
       </Link>
     </li>
   );

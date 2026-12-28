@@ -2,18 +2,17 @@ import { useTranslations } from "next-intl";
 import { BothBottles } from "@/components/BothBottles";
 import { ProductDetail } from "@/components/ProductDetail";
 import detail from "@/content/detail.json";
-import { Line } from "@/lib/products";
+import { Product } from "@/lib/products";
 
 /* Khung chung cho hai trang chi tiết, nội dung nằm ở src/content/detail.json */
-export function DetailPage({ slug }: { slug: keyof typeof detail }) {
+export function DetailPage({ slug, bottles }: { slug: keyof typeof detail; bottles: Product[] }) {
   const t = useTranslations("site");
   const d = detail[slug];
-  const line = slug.replace("nuoc-", "") as Line;
 
   return (
     <div className="trang-con">
       <main id="noi-dung">
-        <ProductDetail line={line} order={d.order} initial={d.initial} heading={t(d.heading)} intro={t(d.intro)} bullets={d.bullets.map((k) => t(k))} specs={d.specs.map((row) => row.map((k) => t(k)))} />
+        <ProductDetail bottles={bottles} order={d.order} initial={d.initial} heading={t(d.heading)} intro={t(d.intro)} bullets={d.bullets.map((k) => t(k))} specs={d.specs.map((row) => row.map((k) => t(k)))} />
 
         <section className="dung bang">
           <h2>{t(d.howTitle)}</h2>
