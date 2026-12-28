@@ -15,6 +15,7 @@ document.getElementById('sau').addEventListener('click', () => doiAnh(dang + 1))
 // tới từ trang Phân loại (…#mau-3) thì mở đúng mẫu nhãn đó
 const moSan = () => { const m = location.hash.match(/^#mau-(\d+)$/); if (m) doiAnh(nut.findIndex((b) => b.firstElementChild.getAttribute('src').endsWith(`-${m[1]}.webp`))); };
 moSan(); addEventListener('hashchange', moSan);
+document.addEventListener('doi-tieng', () => doiAnh(dang)); // đổi tiếng thì ghi lại tên chai đang xem
 
 /* Chọn số chai: số này được điền sẵn ở trang Đặt hàng */
 const soChai = document.getElementById('so-chai'), dat = document.getElementById('dat'), bot = document.getElementById('bot-chai');

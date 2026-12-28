@@ -9,14 +9,15 @@
   // bỏ dấu để gõ "rau cu" cũng ra "Rau củ"
   const boDau = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
   const tachTu = (s) => boDau(s).split(/[^a-z0-9]+/).filter(Boolean);
-  const tuCua = new Map(chai.map((c) => [c, o ? tachTu([c.querySelector('h3').textContent, c.closest('.nhom').querySelector('h2').textContent, c.dataset.mon].join(' ')) : []]));
+  // đọc tên ngay lúc tìm, vì tên đổi theo tiếng Việt hoặc tiếng Anh
+  const tuCua = (c) => tachTu([c.querySelector('h3').textContent, c.closest('.nhom').querySelector('h2').textContent, c.dataset.mon].join(' '));
 
   function loc() {
     const go = o ? tachTu(o.value) : [];
     let dem = 0;
     for (const c of chai) {
       const hop = (!loai || c.dataset.dong === loai) && (!mon || c.dataset.mon.includes(mon))
-        && go.every((g) => tuCua.get(c).some((t) => t.startsWith(g)));
+        && (!go.length || go.every((g) => tuCua(c).some((t) => t.startsWith(g))));
       c.hidden = !hop; dem += hop;
     }
     nutLoai.forEach((b) => b.setAttribute('aria-pressed', !mon && b.dataset.loc === loai));

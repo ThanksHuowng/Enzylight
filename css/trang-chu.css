@@ -204,13 +204,41 @@ img.tach{object-fit:contain;object-position:50% 50%;background:radial-gradient(e
 .day a:hover h3{color:var(--la)}
 .day img.tach,.nhom li img.tach{aspect-ratio:3/4}
 
+/* Bài viết */
+main>.bai{padding:0 var(--le) clamp(64px,8vw,120px)}
+.bai .nhan-dau{padding-inline:0}
+main>.bai:first-child{padding-top:clamp(40px,5vw,72px)}
+.bai h1{margin-bottom:16px}.bai h1~.the-bai{margin-top:40px}
+.the-bai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(16px,2.4vw,36px)}
+.the-bai a{display:grid;gap:12px;text-decoration:none}
+.the-bai img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%;border-radius:10px;margin-bottom:6px}
+.the-bai h2,.the-bai h3{font-size:clamp(20px,1.7vw,24px);line-height:1.35}
+.the-bai a:hover h2,.the-bai a:hover h3{color:var(--la)}
+.doc{max-width:760px;margin:0 auto;padding:clamp(24px,3vw,40px) 20px clamp(56px,7vw,96px)}
+.doc h1{margin:8px 0 28px;font-size:clamp(34px,4.2vw,56px)}
+.doc>img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 45%;border-radius:10px 10px 10px clamp(60px,9vw,120px)}
+.doc h2{margin:36px 0 10px;font-size:clamp(23px,2vw,28px)}
+.doc p{max-width:none;font-size:18px;line-height:1.7}
+.doc .mo-bai{margin-top:28px;color:var(--chu);font-size:20px}
+.doc>.nut{margin-top:36px}
+.doc-them>h2{margin-bottom:28px}.doc-them .the-bai{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Nút đổi tiếng Việt / tiếng Anh, cạnh nút Đặt hàng */
+.tieng{display:flex;flex:none;padding:3px;border-radius:99px;background:#edf3ea}
+.tieng button{min-width:42px;min-height:40px;padding:0 10px;border:0;border-radius:99px;background:none;color:var(--dam);font:700 14px "Roboto",system-ui,sans-serif;cursor:pointer}
+.tieng [aria-pressed=true]{background:#fff;box-shadow:0 1px 5px rgba(18,58,34,.22)}
+.tieng+.btn{margin-left:-16px}
+
+/* Thanh gọi điện và đặt hàng, chỉ có trên điện thoại */
+.goi-dt{display:none}
+
 @media(max-width:1180px){.ft-cty{gap:14px}.ft-cty img{width:88px;height:72px;padding:6px}.ft h2{font-size:16px}}
 @media(max-width:940px){
  .ft{grid-template-columns:repeat(2,auto)}.ft>:first-child{grid-column:1/-1}
  .khau{display:none}
  .mo-menu{display:grid}
  header{column-gap:12px}
- header .btn{margin-left:auto}
+ .tieng{margin-left:auto}.tieng+.btn{margin-left:0}
  header nav{display:none;order:3;flex:1 0 100%;flex-direction:column;gap:0;margin:0;padding-bottom:12px}
  header nav.mo{display:flex}
  header nav a{min-height:50px;border-top:1px solid var(--ke)}
@@ -233,5 +261,15 @@ img.tach{object-fit:contain;object-position:50% 50%;background:radial-gradient(e
  .ba{gap:40px}
  .di a{grid-template-columns:minmax(0,1fr) 28px}.di a p{grid-row:2}.di svg{width:28px}
  .day a{flex-basis:56vw}
+ .the-bai,.doc-them .the-bai{grid-template-columns:minmax(0,1fr)}
+ header{column-gap:8px}header .btn{padding-inline:16px}.logo img{width:76px}
+ .tieng button{min-width:34px;padding:0 6px}
+ .goi-dt{position:fixed;inset:auto 0 0;z-index:30;display:flex;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -2px 14px rgba(0,0,0,.14)}
+ .goi-dt a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 12px;white-space:nowrap}
+ .goi-dt a:first-child{border:2px solid var(--la);border-radius:99px;color:var(--la);font-weight:700;text-decoration:none}
+ .goi-dt svg{width:20px}
+ .noi{right:14px;bottom:calc(78px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 }
+@media(max-width:360px){header{column-gap:6px}header .btn{padding-inline:10px;font-size:15px}.logo img{width:60px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
