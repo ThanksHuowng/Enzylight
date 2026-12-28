@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
-import { use } from "react";
+import { cache, use } from "react";
+import { ArticleCard } from "@/components/ArticleCard";
+import { getArticles, getProducts } from "@/lib/content";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import { DishWipe } from "@/components/DishWipe";
@@ -14,10 +16,15 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">) {
   return pageMetadata(t("enzylight_nuoc_rua_enzyme"), t("nanozyme_by_enzylight_nuoc_rua_chen"));
 }
 
+const load = cache((locale: string) => Promise.all([getProducts(locale), getArticles(locale)]));
+
+export const dynamic = "force-dynamic";
+
 export default function Page({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("site");
+  const [products, articles] = use(load(locale));
 
   return (
     <main id="noi-dung">
@@ -164,7 +171,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
           </ul>
         </div>
       </section>
-      <ProductStrip />
+      <ProductStrip products={products} />
       <section className="di">
         <ul>
           <li>
@@ -223,39 +230,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
           </Link>
         </div>
         <ul className="the-bai">
-          <li>
-            <Link href="/bai-viet/ngam-rau">
-              <img src="/img/rua-thuc-pham-5.webp" alt={t("chai_nuoc_rua_thuc_pham_nanozyme_2")} width={896} height={1200} loading="lazy" />
-              <h3>
-                {t("ngam_rua_rau_cu_thit_ca")}
-              </h3>
-              <p>
-                {t("rau_la_ngam_3_phut_cu_2")}
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link href="/bai-viet/noi-dau-mo">
-              <img src="/img/rua-chen-3.webp" alt={t("chai_nuoc_rua_chen_nanozyme_nhan_2")} width={896} height={1200} loading="lazy" />
-              <h3>
-                {t("rua_noi_chao_nhieu_dau_ma")}
-              </h3>
-              <p>
-                {t("de_enzyme_tham_khoang_ba_muoi")}
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link href="/bai-viet/vo-cam">
-              <img src="/img/rua-chen-2.webp" alt={t("chai_nuoc_rua_chen_nanozyme_tren")} width={896} height={1200} loading="lazy" />
-              <h3>
-                {t("tu_vo_cam_chanh_tac_toi")}
-              </h3>
-              <p>
-                {t("vo_trai_cay_mien_tay_di")}
-              </p>
-            </Link>
-          </li>
+          {articles.slice(0, 3).map((a) => <ArticleCard key={a.slug} article={a} heading="h3" />)}
         </ul>
       </section>
       <BothBottles title={t("ruoc_ca_hai_chai_ve_bep")} text={t("mot_chai_cho_chen_dia_mot")} secondHref="https://zalo.me/0919506676" secondLabel={t("nhan_zalo_tu_van")} primaryLabel={t("dat_hang")} />

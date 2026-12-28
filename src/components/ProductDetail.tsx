@@ -3,26 +3,27 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Line, productImage, products } from "@/lib/products";
+import { formatPrice, Product } from "@/lib/products";
 
-type Props = { line: Line; order: string; initial: number; heading: string; intro: string; bullets: string[]; specs: string[][] };
+type Props = { bottles: Product[]; order: string; initial: number; heading: string; intro: string; bullets: string[]; specs: string[][] };
 
 /* Ảnh các mẫu chai và ô chọn số chai */
-export function ProductDetail({ line, order, initial, heading, intro, bullets, specs }: Props) {
+export function ProductDetail({ bottles, order, initial, heading, intro, bullets, specs }: Props) {
   const t = useTranslations("site");
   const ui = useTranslations("ui");
-  const bottles = products.filter((p) => p.line === line);
   const [n, setN] = useState(initial);
   const [changed, setChanged] = useState(false);
   const [count, setCount] = useState(1);
-  const bottle = bottles.find((p) => p.n === n)!;
+  const index = Math.max(0, bottles.findIndex((p) => p.n === n));
+  const bottle = bottles[index];
 
-  const show = (next: number) => { setN(((next - 1 + bottles.length) % bottles.length) + 1); setChanged(true); };
+  // hết ảnh cuối thì quay về ảnh đầu
+  const show = (next: number) => { setN(bottles[(next + bottles.length) % bottles.length].n); setChanged(true); };
 
   // tới từ trang Phân loại (…#mau-3) thì mở đúng mẫu nhãn đó
   useEffect(() => {
     const fromHash = () => {
-      const m = location.hash.match(/^#mau-([1-6])$/);
+      const m = location.hash.match(/^#mau-(\d+)$/);
       if (m) { setN(+m[1]); setChanged(true); }
     };
     fromHash();
@@ -30,20 +31,22 @@ export function ProductDetail({ line, order, initial, heading, intro, bullets, s
     return () => removeEventListener("hashchange", fromHash);
   }, []);
 
+  if (!bottle) return null;
+
   return (
     <section className="mot">
       <div className="mot-anh">
         <div className="khung-anh">
           {/* key đổi thì chạy lại hiệu ứng đổi chai */}
-          <img key={n} className={changed ? "lon tach doi" : "lon tach"} src={productImage(bottle)} alt={t(bottle.name)} width={900} height={1200} />
-          <button type="button" className="truoc" aria-label={t("anh_truoc")} onClick={() => show(n - 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-          <button type="button" className="sau" aria-label={t("anh_sau")} onClick={() => show(n + 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+          <img key={n} className={changed ? "lon tach doi" : "lon tach"} src={bottle.image} alt={bottle.name} width={900} height={1200} />
+          <button type="button" className="truoc" aria-label={t("anh_truoc")} onClick={() => show(index - 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button type="button" className="sau" aria-label={t("anh_sau")} onClick={() => show(index + 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
         </div>
-        <p aria-live="polite">{t(bottle.name)}</p>
+        <p aria-live="polite">{bottle.name}{bottle.price !== null && ` · ${formatPrice(bottle.price)}`}</p>
         <div className="mau" role="group" aria-label={t("cac_mau_chai")}>
-          {bottles.map((p) => (
-            <button key={p.n} type="button" aria-label={t(p.name)} aria-pressed={p.n === n} onClick={() => show(p.n)}>
-              <img className="tach" src={productImage(p)} alt="" width={84} height={84} />
+          {bottles.map((p, i) => (
+            <button key={p.n} type="button" aria-label={p.name} aria-pressed={i === index} onClick={() => show(i)}>
+              <img className="tach" src={p.image} alt="" width={84} height={84} />
             </button>
           ))}
         </div>
