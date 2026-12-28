@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// Một mẫu chai
+model Product {
+  id        Int      @id @default(autoincrement())
+  line      String   // "rua-chen" hoặc "rua-thuc-pham"
+  number    Int      // số mẫu trong dòng, dùng cho link #mau-N
+  nameVi    String
+  nameEn    String
+  altVi     String   @db.Text
+  altEn     String   @db.Text
+  image     String
+  keywords  String   @db.Text
+  dishes    String   // "dish", "veg", "meat", cách nhau bằng dấu phẩy
+  price     Int?     // đồng; để trống khi chưa có giá
+  published Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+
+  @@unique([line, number])
+}
+
+model Article {
+  id         Int      @id @default(autoincrement())
+  slug       String   @unique
+  titleVi    String
+  titleEn    String
+  summaryVi  String   @db.Text
+  summaryEn  String   @db.Text
+  leadVi     String   @db.Text
+  leadEn     String   @db.Text
+  bodyVi     String   @db.Text // đoạn cách nhau một dòng trống, "## " là tiêu đề
+  bodyEn     String   @db.Text
+  image      String
+  imageAltVi String   @db.Text
+  imageAltEn String   @db.Text
+  links      Json     // các nút cuối bài
+  position   Int      @default(0)
+  published  Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+}
+
+// Bảng của Better Auth
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?  @db.Text
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?   @db.Text
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String   @db.Text
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { getPathname, Link } from "@/i18n/navigation";
-import { Line, orderField, productImage, productPage, products } from "@/lib/products";
+import { formatPrice, Line, orderField, Product, productPage } from "@/lib/products";
 
 const LINES = [["", "tat_ca"], ["rua-chen", "nuoc_rua_chen"], ["rua-thuc-pham", "nuoc_rua_thuc_pham"]] as const;
 const DISHES = [["dish", "chen_dia"], ["veg", "rau_cu"], ["meat", "thit_ca"]] as const;
@@ -15,7 +15,7 @@ const GROUPS = [
 // bỏ dấu để gõ "rau cu" cũng ra "Rau củ"
 const words = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 
-export function ProductFilter() {
+export function ProductFilter({ products }: { products: Product[] }) {
   const t = useTranslations("site");
   const ui = useTranslations("ui");
   const locale = useLocale();
@@ -43,7 +43,7 @@ export function ProductFilter() {
 
   const typed = words(query);
   const shown = products.filter((p) => {
-    const text = words([t(p.name), t(GROUPS.find((g) => g.line === p.line)!.title), p.keywords].join(" "));
+    const text = words([p.name, t(GROUPS.find((g) => g.line === p.line)!.title), p.keywords].join(" "));
     return (!line || p.line === line) && (!dish || p.dishes.includes(dish)) && typed.every((w) => text.some((x) => x.startsWith(w)));
   });
 
@@ -86,10 +86,11 @@ export function ProductFilter() {
                 {items.map((p) => (
                   <li key={p.n}>
                     <a href={`${getPathname({ href: productPage(p.line), locale })}#mau-${p.n}`}>
-                      <img className="tach" src={productImage(p)} alt={t(p.alt)} width={900} height={1200} loading="lazy" />
-                      <h3>{t(p.name)}</h3>
+                      <img className="tach" src={p.image} alt={p.alt} width={900} height={1200} loading="lazy" />
+                      <h3>{p.name}</h3>
+                      {p.price !== null && <p>{formatPrice(p.price)}</p>}
                     </a>
-                    <Link className="chu-link" href="/lien-he" data-chon={orderField(p.line)} aria-label={ui("orderName", { name: t(p.name) })}>{t("dat_chai_nay")}</Link>
+                    <Link className="chu-link" href="/lien-he" data-chon={orderField(p.line)} aria-label={ui("orderName", { name: p.name })}>{t("dat_chai_nay")}</Link>
                   </li>
                 ))}
               </ul>
