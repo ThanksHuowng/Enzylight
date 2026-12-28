@@ -1,0 +1,29 @@
+/* Đầu trang chủ: hai dòng sản phẩm tự đổi qua lại (js ở src/lib/heroSwitch.js) */
+.mo-dau{display:grid;grid-template-columns:minmax(0,1fr) 40%}
+.mo-dau>div:first-child{display:grid;align-content:start;justify-items:start;gap:28px;padding:32px 5vw 40px var(--le)}
+.mo-dau p{font-size:clamp(17px,1.4vw,20px);text-wrap:balance}
+.md-anh{position:relative;overflow:hidden;min-height:clamp(440px,min(42vw,100svh - 118px),620px);border-radius:0 0 0 clamp(60px,9vw,140px)}
+.md-anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:0}
+.md-anh .hien{z-index:1;opacity:1;animation:hien-anh .9s ease-out}
+.md-anh .cu{opacity:1}
+.md-anh img+img{object-position:50% 5%}
+.md-chon{display:flex;flex-wrap:wrap;gap:0 28px}
+.md-chon button{min-height:48px;padding:0;border:0;background:none;color:#66756b;font:500 18px var(--font-roboto),system-ui,sans-serif;cursor:pointer}
+.md-chon button:hover,.md-chon [aria-pressed=true]{color:var(--la)}
+.md-chon [aria-pressed=true]{font-weight:700}
+/* nhịp 6 giây để tự đổi, không hiện gì trên màn hình */
+.md-chon.tu-chay [aria-pressed=true]{animation:dem 6s linear}
+@media(hover:hover){.mo-dau:hover .tu-chay [aria-pressed=true]{animation-play-state:paused}}
+.md-o{display:grid}
+.md-y{grid-area:1/1;display:grid;align-content:start;justify-items:start;gap:28px;visibility:hidden}
+.md-y.hien{visibility:visible;animation:hien-chu .6s ease-out}
+.md-y h1,.md-y h2{font-size:clamp(38px,5.2vw,90px);line-height:1.14}
+@keyframes hien-anh{from{opacity:0;transform:scale(1.05)}}
+@keyframes hien-chu{from{opacity:0;transform:translateY(14px)}}
+@keyframes dem{from{opacity:1}}
+@media(max-width:700px){
+ .mo-dau{grid-template-columns:minmax(0,1fr)}
+ .mo-dau>div:first-child{padding:16px var(--le) 36px;gap:22px}
+ .md-anh{min-height:0;aspect-ratio:1/1.12}
+ .md-y{gap:20px}
+}

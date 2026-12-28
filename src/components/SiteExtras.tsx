@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
+const floating = "grid h-[50px] w-[50px] place-items-center rounded-full font-bold no-underline shadow-[0_4px_18px_rgba(0,0,0,.25)]";
+
 /* Thanh gọi điện trên điện thoại, nút Zalo, nút lên đầu trang, và nhớ lựa chọn đặt hàng */
 export function SiteExtras() {
   const t = useTranslations("site");
@@ -48,13 +50,13 @@ export function SiteExtras() {
 
   return (
     <>
-      <div className="goi-dt">
-        <a href="tel:0919506676"><svg className="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" /></svg>{ui("callShort")}</a>
-        {pathname !== "/lien-he" && <Link className="btn" href="/lien-he">{t("dat_hang")}</Link>}
+      <div className="fixed inset-x-0 bottom-0 z-30 hidden gap-2.5 bg-white px-3 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] shadow-[0_-2px_14px_rgba(0,0,0,.14)] max-[701px]:flex">
+        <a className="flex min-h-12 flex-auto items-center justify-center gap-2 rounded-full border-2 border-solid border-la px-3 font-bold whitespace-nowrap text-la no-underline" href="tel:0919506676"><svg className="net w-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" /></svg>{ui("callShort")}</a>
+        {pathname !== "/lien-he" && <Link className="btn min-h-12 flex-auto gap-2 px-3" href="/lien-he">{t("dat_hang")}</Link>}
       </div>
-      <div className="noi">
-        <a className={shown ? "len-dau hien" : "len-dau"} href="#dau-trang" aria-label={ui("toTop")} onClick={toTop}><svg className="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" /></svg></a>
-        <a className="zalo" href="https://zalo.me/0919506676" target="_blank" rel="noopener" aria-label={t("nhan_zalo")}>Zalo</a>
+      <div className="fixed right-5 bottom-5 z-30 grid gap-2.5 max-[701px]:right-3.5 max-[701px]:bottom-[calc(78px+env(safe-area-inset-bottom))]">
+        <a className={`${floating} bg-white text-[13px] text-la transition-[opacity,translate,visibility] duration-200 ${shown ? "visible" : "invisible translate-y-2.5 opacity-0"}`} href="#dau-trang" aria-label={ui("toTop")} onClick={toTop}><svg className="net w-[22px]" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" /></svg></a>
+        <a className={`${floating} zalo-nut`} href="https://zalo.me/0919506676" target="_blank" rel="noopener" aria-label={t("nhan_zalo")}>Zalo</a>
       </div>
     </>
   );

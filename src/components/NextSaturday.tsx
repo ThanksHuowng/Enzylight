@@ -19,8 +19,8 @@ export function NextSaturday() {
   const month = value ? new Date(y, m, d).toLocaleDateString(locale, { month: "long" }) : "";
 
   return (
-    <p className="ngay">
-      <b>{value && d}</b>
+    <p className="font-semibold text-chu">
+      <b className="block text-[clamp(50px,5.6vw,84px)] leading-[1.05] tracking-[-.03em] text-la">{value && d}</b>
       <span>{value && ui("saturday", { m: m + 1, month })}</span>
     </p>
   );
