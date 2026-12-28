@@ -1,0 +1,140 @@
+[
+  {
+    "line": "rua-chen",
+    "n": 1,
+    "name": "nuoc_rua_chen_huu_co_sinh",
+    "viName": "Nước rửa chén hữu cơ sinh học",
+    "alt": "chai_nuoc_rua_chen_nanozyme_mau",
+    "keywords": "chén đĩa, dishes glasses pans",
+    "dishes": [
+      "dish"
+    ]
+  },
+  {
+    "line": "rua-thuc-pham",
+    "n": 1,
+    "name": "nuoc_rua_thuc_pham_huu_co",
+    "viName": "Nước rửa thực phẩm hữu cơ sinh học",
+    "alt": "chai_nuoc_rua_thuc_pham_nanozyme",
+    "keywords": "rau củ, thịt cá, vegetables fruit produce meat fish",
+    "dishes": [
+      "veg",
+      "meat"
+    ]
+  },
+  {
+    "line": "rua-chen",
+    "n": 2,
+    "name": "nuoc_rua_chen_huu_co_sinh",
+    "viName": "Nước rửa chén hữu cơ sinh học",
+    "alt": "chai_nuoc_rua_chen_nanozyme_nhan_3",
+    "keywords": "chén đĩa, dishes glasses pans",
+    "dishes": [
+      "dish"
+    ]
+  },
+  {
+    "line": "rua-thuc-pham",
+    "n": 2,
+    "name": "nuoc_ngam_rua_tong_hop_sinh",
+    "viName": "Nước ngâm rửa tổng hợp sinh học",
+    "alt": "chai_nuoc_ngam_rua_nanozyme_mau",
+    "keywords": "rau củ, thịt cá, vegetables fruit produce meat fish",
+    "dishes": [
+      "veg",
+      "meat"
+    ]
+  },
+  {
+    "line": "rua-chen",
+    "n": 3,
+    "name": "organic_biological_dish_soap",
+    "viName": "Organic Biological Dish Soap",
+    "alt": "chai_nuoc_rua_chen_nanozyme_mau_2",
+    "keywords": "chén đĩa, dishes glasses pans",
+    "dishes": [
+      "dish"
+    ]
+  },
+  {
+    "line": "rua-thuc-pham",
+    "n": 3,
+    "name": "nuoc_rua_rau_cu_thit_ca",
+    "viName": "Nước rửa rau củ & thịt cá enzyme sinh học",
+    "alt": "chai_nuoc_rua_rau_cu_va",
+    "keywords": "rau củ, thịt cá, vegetables fruit produce meat fish",
+    "dishes": [
+      "veg",
+      "meat"
+    ]
+  },
+  {
+    "line": "rua-chen",
+    "n": 4,
+    "name": "nuoc_rua_chen_huu_co_sinh",
+    "viName": "Nước rửa chén hữu cơ sinh học",
+    "alt": "chai_nuoc_rua_chen_nanozyme_nhan_4",
+    "keywords": "chén đĩa, dishes glasses pans",
+    "dishes": [
+      "dish"
+    ]
+  },
+  {
+    "line": "rua-thuc-pham",
+    "n": 4,
+    "name": "nuoc_rua_tong_hop_huu_co",
+    "viName": "Nước rửa tổng hợp hữu cơ",
+    "alt": "chai_nuoc_rua_tong_hop_nanozyme",
+    "keywords": "rau củ, thịt cá, vegetables fruit produce meat fish",
+    "dishes": [
+      "veg",
+      "meat"
+    ]
+  },
+  {
+    "line": "rua-chen",
+    "n": 5,
+    "name": "nuoc_rua_chen_huu_co_sinh",
+    "viName": "Nước rửa chén hữu cơ sinh học",
+    "alt": "chai_nuoc_rua_chen_nanozyme_nhan_5",
+    "keywords": "chén đĩa, dishes glasses pans",
+    "dishes": [
+      "dish"
+    ]
+  },
+  {
+    "line": "rua-thuc-pham",
+    "n": 5,
+    "name": "nanozyme_bio_multi_wash",
+    "viName": "Nanozyme - Bio Multi-Wash",
+    "alt": "chai_nanozyme_bio_multi_wash_mau",
+    "keywords": "rau củ, thịt cá, vegetables fruit produce meat fish",
+    "dishes": [
+      "veg",
+      "meat"
+    ]
+  },
+  {
+    "line": "rua-chen",
+    "n": 6,
+    "name": "nuoc_rua_chen_huu_co_sinh",
+    "viName": "Nước rửa chén hữu cơ sinh học",
+    "alt": "chai_nuoc_rua_chen_nanozyme_nhan",
+    "keywords": "chén đĩa, dishes glasses pans",
+    "dishes": [
+      "dish"
+    ]
+  },
+  {
+    "line": "rua-thuc-pham",
+    "n": 6,
+    "name": "nuoc_ngam_rua_rau_cu_qua",
+    "viName": "Nước ngâm rửa rau củ quả & thịt cá hữu cơ",
+    "alt": "chai_nuoc_ngam_rua_rau_cu",
+    "keywords": "rau củ, thịt cá, vegetables fruit produce meat fish",
+    "dishes": [
+      "veg",
+      "meat"
+    ]
+  }
+]
