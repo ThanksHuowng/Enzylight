@@ -38,6 +38,22 @@ main>.mot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px cl
 .mot-chu ul{display:grid;gap:12px}
 .mot-chu li{position:relative;padding-left:26px}
 .mot-chu li:before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--cam)}
+.khung-anh{overflow:hidden;border-radius:10px 10px 10px clamp(60px,9vw,140px)}
+.lon.doi{animation:doi-chai .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes doi-chai{from{opacity:.2;transform:scale(.96)}}
+.mua{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.so{display:flex;align-items:center;height:52px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--la)}
+.so button{width:48px;height:52px;padding:0;border:0;border-radius:99px;background:none;color:var(--la);font:500 26px/1 "Roboto",system-ui,sans-serif;cursor:pointer}
+.so button:hover{background:#edf3ea}
+.so button:disabled{color:#a9b8ac;background:none;cursor:default}
+.so output{min-width:1.6em;text-align:center;font-weight:700;font-size:18px}
+.bep{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:40px 7vw;align-items:center}
+.bep img{width:100%;height:auto;aspect-ratio:1/1.14;object-fit:cover;object-position:50% 0;border-radius:0 clamp(60px,9vw,140px) 0 0}
+.bep h2{margin-bottom:32px}
+.bep li{padding:20px 0;border-top:1px solid var(--ke)}
+.bep h3{margin-bottom:6px;color:var(--la)}
+main>.bep+.khac{padding-top:0}
+main>.ruoc{padding-block:0;padding-right:0}
 .dung h2{margin-bottom:36px}
 .dung ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,64px)}
 .dung li{padding-top:24px;border-top:1px solid rgba(255,255,255,.28);color:#dbe8d9}
@@ -122,9 +138,10 @@ legend{margin-bottom:10px;padding:0}
 pre{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.55 "Roboto",system-ui,sans-serif}
 
 @media(max-width:820px){
- .khac,main>.mot,.dung ol,main>.goc,main>.ke,.cot ul,.tinh,main>.dat{grid-template-columns:minmax(0,1fr)}
+ .khac,main>.mot,.bep,.dung ol,main>.goc,main>.ke,.cot ul,.tinh,main>.dat{grid-template-columns:minmax(0,1fr)}
  .dung ol{gap:0}.dung li{padding-block:22px}
 }
+@media(max-width:700px){main>.ruoc{padding-right:var(--le)}}
 @media(max-width:620px){
  .tra,.ve article{grid-template-columns:minmax(0,1fr)}
  .tra img{height:340px}

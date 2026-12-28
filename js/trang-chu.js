@@ -311,3 +311,25 @@ addEventListener('pageshow', (e) => { if (e.persisted) lamBan(); });
   for (const viec of ['wheel', 'pointerdown', 'keydown']) day.addEventListener(viec, dung, { passive: true });
   document.querySelector('.loc').addEventListener('click', dung);
 }
+
+/* ---------- Đầu trang: hai dòng nước rửa ----------
+   Tự đổi sau mỗi 6 giây; trỏ chuột vào thì tạm dừng, bấm chọn hoặc cuộn qua thì thôi. */
+{
+  const khu = document.getElementById('mo-dau'), chon = khu.querySelector('.md-chon');
+  const nut = [...chon.children], chu = [...khu.querySelectorAll('.md-y')], anh = [...khu.querySelectorAll('.md-anh img')];
+  let dang = 0;
+  const doi = (k) => {
+    if (k === dang) return;
+    anh.forEach((a, i) => { a.classList.toggle('cu', i === dang); a.classList.toggle('hien', i === k); });
+    chu.forEach((c, i) => c.classList.toggle('hien', i === k));
+    nut.forEach((n, i) => n.setAttribute('aria-pressed', i === k));
+    dang = k;
+  };
+  const thoi = () => chon.classList.remove('tu-chay');
+  nut.forEach((n, i) => n.addEventListener('click', () => { thoi(); doi(i); }));
+  // nhịp 6 giây nằm trong css (animation "dem"), chạy hết thì đổi
+  chon.addEventListener('animationend', (e) => { if (e.animationName === 'dem') doi((dang + 1) % nut.length); });
+  khu.addEventListener('focusin', thoi);
+  new IntersectionObserver(([o]) => { if (!o.isIntersecting) thoi(); }).observe(khu);
+  chon.classList.add('tu-chay');
+}

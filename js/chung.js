@@ -16,6 +16,7 @@
     if (!a) return;
     try {
       if (a.dataset.chon) sessionStorage.setItem('chai', a.dataset.chon);
+      if (a.dataset.chon) sessionStorage.setItem('so', a.dataset.so || 1);
       if (a.dataset.loai) sessionStorage.setItem('loai', a.dataset.loai);
     } catch {}
   });
@@ -42,4 +43,19 @@
   });
   for (const viec of ['wheel', 'touchstart', 'keydown']) addEventListener(viec, thoi, { passive: true });
   xem();
+
+  // hai chai cuối trang: mỗi lần cuộn tới thì nhô lên, mỗi lần trỏ chuột vào khung thì nhún
+  const ruoc = document.getElementById('ruoc');
+  if (ruoc) {
+    const haiChai = ruoc.querySelector('.ruoc-chai');
+    new IntersectionObserver(([o]) => {
+      if (o.intersectionRatio >= 0.35) ruoc.classList.add('toi');
+      else if (!o.isIntersecting) ruoc.classList.remove('toi', 'nhun');
+    }, { threshold: [0, 0.35] }).observe(ruoc);
+    const nhun = (e) => { if (e.pointerType === 'mouse') ruoc.classList.add('nhun'); };
+    ruoc.addEventListener('pointerenter', nhun);
+    haiChai.addEventListener('pointerenter', nhun);
+    // chai thứ hai nhún xong thì sẵn sàng cho lần sau
+    haiChai.lastElementChild.addEventListener('animationend', (e) => { if (e.animationName === 'nhun') ruoc.classList.remove('nhun'); });
+  }
 }
