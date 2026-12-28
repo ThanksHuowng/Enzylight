@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArticleCard } from "@/components/ArticleCard";
+import { ArticleGrid } from "@/components/ArticleCard";
 import { getArticles } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -18,10 +18,10 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
   return (
     <div className="trang-con">
       <main id="noi-dung">
-        <section className="bai">
-          <h1>{t("bai_viet")}</h1>
+        <section className="px-(--le) pt-[clamp(40px,5vw,72px)] pb-[clamp(64px,8vw,120px)]">
+          <h1 className="mb-4">{t("bai_viet")}</h1>
           <p>{t("meo_rua_trong_bep_va_chuyen")}</p>
-          <ul className="the-bai">{articles.map((a) => <ArticleCard key={a.slug} article={a} heading="h2" />)}</ul>
+          <ArticleGrid className="mt-10" articles={articles} heading="h2" />
         </section>
       </main>
     </div>
