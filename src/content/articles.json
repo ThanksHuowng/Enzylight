@@ -1,0 +1,410 @@
+[
+  {
+    "slug": "ngam-rau",
+    "title": "ngam_rua_rau_cu_thit_ca",
+    "desc": "rau_la_ngam_3_phut_cu_2",
+    "image": {
+      "src": "/img/rua-thuc-pham-5.webp",
+      "alt": "chai_nuoc_rua_thuc_pham_nanozyme_2"
+    },
+    "cardAlt": "chai_nuoc_rua_thuc_pham_nanozyme_2",
+    "summary": "rau_la_ngam_3_phut_cu_2",
+    "lead": "rau_la_cu_qua_va_ca",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "rau_la_ngam_3_phut"
+      },
+      {
+        "type": "p",
+        "text": "nhat_bo_la_hu_va_rua"
+      },
+      {
+        "type": "h2",
+        "text": "cu_qua_cung_ngam_5_phut"
+      },
+      {
+        "type": "p",
+        "text": "ca_rot_khoai_dua_leo_hay"
+      },
+      {
+        "type": "h2",
+        "text": "ca_thit_song_xoa_deu"
+      },
+      {
+        "type": "p",
+        "text": "xoa_nuoc_rua_deu_len_ca"
+      },
+      {
+        "type": "h2",
+        "text": "luon_trang_lai"
+      },
+      {
+        "type": "p",
+        "text": "du_rua_mon_gi_buoc_cuoi"
+      }
+    ],
+    "cta": [
+      {
+        "label": "dat_chai_rua_thuc_pham",
+        "className": "btn",
+        "href": "/lien-he",
+        "order": "sl2"
+      },
+      {
+        "label": "xem_nuoc_rua_thuc_pham",
+        "className": "chu-link",
+        "href": "/nuoc-rua-thuc-pham",
+        "order": null
+      }
+    ],
+    "related": [
+      "noi-dau-mo",
+      "vo-cam"
+    ]
+  },
+  {
+    "slug": "noi-dau-mo",
+    "title": "rua_noi_chao_nhieu_dau_ma",
+    "desc": "de_enzyme_tham_khoang_ba_muoi",
+    "image": {
+      "src": "/img/rua-chen-3.webp",
+      "alt": "chai_nuoc_rua_chen_nanozyme_nhan_2"
+    },
+    "cardAlt": "chai_nuoc_rua_chen_nanozyme_nhan_2",
+    "summary": "de_enzyme_tham_khoang_ba_muoi",
+    "lead": "chao_vua_chien_xong_thuong_lam",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "gat_bot_dau_truoc"
+      },
+      {
+        "type": "p",
+        "text": "cho_chao_nguoi_gat_dau_thua"
+      },
+      {
+        "type": "h2",
+        "text": "bom_mot_lan_cho_30_giay"
+      },
+      {
+        "type": "p",
+        "text": "bom_nuoc_rua_chen_len_mat"
+      },
+      {
+        "type": "h2",
+        "text": "rua_ly_truoc_chao_sau"
+      },
+      {
+        "type": "p",
+        "text": "rua_ly_tach_va_binh_sua"
+      },
+      {
+        "type": "h2",
+        "text": "it_bot_van_sach"
+      },
+      {
+        "type": "p",
+        "text": "nanozyme_it_bot_vi_khong_dung"
+      }
+    ],
+    "cta": [
+      {
+        "label": "dat_chai_rua_chen",
+        "className": "btn",
+        "href": "/lien-he",
+        "order": "sl1"
+      },
+      {
+        "label": "xem_nuoc_rua_chen",
+        "className": "chu-link",
+        "href": "/nuoc-rua-chen",
+        "order": null
+      }
+    ],
+    "related": [
+      "vo-cam",
+      "di-cho-ve"
+    ]
+  },
+  {
+    "slug": "vo-cam",
+    "title": "tu_vo_cam_chanh_tac_toi",
+    "desc": "vo_trai_cay_mien_tay_di",
+    "image": {
+      "src": "/img/rua-chen-2.webp",
+      "alt": "chai_nuoc_rua_chen_nanozyme_tren"
+    },
+    "cardAlt": "chai_nuoc_rua_chen_nanozyme_tren",
+    "summary": "vo_trai_cay_mien_tay_di",
+    "lead": "vat_cam_xong_phan_vo_thuong",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "gom_vo"
+      },
+      {
+        "type": "p",
+        "text": "vo_duoc_mua_tu_cac_vua"
+      },
+      {
+        "type": "h2",
+        "text": "u_thanh_enzyme"
+      },
+      {
+        "type": "p",
+        "text": "vo_duoc_u_tai_xuong_de"
+      },
+      {
+        "type": "h2",
+        "text": "loc_va_pha"
+      },
+      {
+        "type": "p",
+        "text": "phan_enzyme_duoc_loc_roi_pha"
+      },
+      {
+        "type": "h2",
+        "text": "kiem_tra_tung_me"
+      },
+      {
+        "type": "p",
+        "text": "moi_me_duoc_kiem_tra_do"
+      }
+    ],
+    "cta": [
+      {
+        "label": "dat_ca_hai_chai",
+        "className": "btn",
+        "href": "/lien-he",
+        "order": "hai"
+      },
+      {
+        "label": "xem_them_ve_enzylight",
+        "className": "chu-link",
+        "href": "/gioi-thieu",
+        "order": null
+      }
+    ],
+    "related": [
+      "di-cho-ve",
+      "khu-tanh"
+    ]
+  },
+  {
+    "slug": "di-cho-ve",
+    "title": "di_cho_ve_rua_mon_nao",
+    "desc": "rau_cu_trai_cay_roi_moi",
+    "image": {
+      "src": "/img/rua-thuc-pham-1.webp",
+      "alt": "chai_nuoc_rua_thuc_pham_nanozyme_4"
+    },
+    "cardAlt": "chai_nuoc_rua_thuc_pham_nanozyme_4",
+    "summary": "rau_cu_trai_cay_roi_moi",
+    "lead": "mot_gio_di_cho_thuong_co",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "chia_gio_ra_truoc"
+      },
+      {
+        "type": "p",
+        "text": "de_ca_thit_rieng_rau_rieng"
+      },
+      {
+        "type": "h2",
+        "text": "luot_mot_rau_la"
+      },
+      {
+        "type": "p",
+        "text": "ngam_ba_phut_trong_nuoc_da"
+      },
+      {
+        "type": "h2",
+        "text": "luot_hai_cu_qua_va_trai"
+      },
+      {
+        "type": "p",
+        "text": "mon_vo_cung_can_nam_phut"
+      },
+      {
+        "type": "h2",
+        "text": "luot_cuoi_ca_va_thit"
+      },
+      {
+        "type": "p",
+        "text": "xoa_deu_nuoc_rua_roi_rua"
+      },
+      {
+        "type": "h2",
+        "text": "don_thot_va_bon"
+      },
+      {
+        "type": "p",
+        "text": "xong_het_thi_chuyen_sang_nuoc"
+      }
+    ],
+    "cta": [
+      {
+        "label": "dat_chai_rua_thuc_pham",
+        "className": "btn",
+        "href": "/lien-he",
+        "order": "sl2"
+      },
+      {
+        "label": "xem_nuoc_rua_thuc_pham",
+        "className": "chu-link",
+        "href": "/nuoc-rua-thuc-pham",
+        "order": null
+      }
+    ],
+    "related": [
+      "khu-tanh",
+      "dung-tiet-kiem"
+    ]
+  },
+  {
+    "slug": "khu-tanh",
+    "title": "lam_ca_xong_khu_mui_tanh",
+    "desc": "mui_tanh_bam_theo_lop_mo",
+    "image": {
+      "src": "/img/rua-chen-4.webp",
+      "alt": "chai_nanozyme_nhan_giay_nau_tren"
+    },
+    "cardAlt": "chai_nanozyme_nhan_giay_nau_tren",
+    "summary": "mui_tanh_bam_theo_lop_mo",
+    "lead": "rua_chen_dung_ca_hai_ba",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "xu_ly_ngay_khi_lam_xong"
+      },
+      {
+        "type": "p",
+        "text": "trang_thot_dao_va_chen_bang"
+      },
+      {
+        "type": "h2",
+        "text": "chen_dung_ca"
+      },
+      {
+        "type": "p",
+        "text": "bom_mot_lan_nuoc_rua_chen"
+      },
+      {
+        "type": "h2",
+        "text": "thot_go_va_ban_bep"
+      },
+      {
+        "type": "p",
+        "text": "pha_loang_nuoc_rua_chen_lau"
+      },
+      {
+        "type": "h2",
+        "text": "hai_ban_tay"
+      },
+      {
+        "type": "p",
+        "text": "rua_tay_voi_mot_it_nuoc"
+      },
+      {
+        "type": "h2",
+        "text": "con_con_ca_thi_sao"
+      },
+      {
+        "type": "p",
+        "text": "ca_tuoi_nen_rua_bang_chai"
+      }
+    ],
+    "cta": [
+      {
+        "label": "dat_chai_rua_chen",
+        "className": "btn",
+        "href": "/lien-he",
+        "order": "sl1"
+      },
+      {
+        "label": "xem_cach_dung_cho_tung_mon",
+        "className": "chu-link",
+        "href": "/cach-dung",
+        "order": null
+      }
+    ],
+    "related": [
+      "dung-tiet-kiem",
+      "ngam-rau"
+    ]
+  },
+  {
+    "slug": "dung-tiet-kiem",
+    "title": "dung_mot_chai_duoc_lau_hon",
+    "desc": "nha_bon_nguoi_dung_mot_chai",
+    "image": {
+      "src": "/img/rua-chen-6.webp",
+      "alt": "chai_nuoc_rua_chen_nanozyme_tren_3"
+    },
+    "cardAlt": "chai_nuoc_rua_chen_nanozyme_tren_3",
+    "summary": "nha_bon_nguoi_dung_mot_chai",
+    "lead": "mot_chai_340ml_dung_duoc_khoang",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "mot_lan_bom_cho_muoi_chen"
+      },
+      {
+        "type": "p",
+        "text": "bom_vao_mieng_rua_da_tham"
+      },
+      {
+        "type": "h2",
+        "text": "gat_do_an_thua_truoc"
+      },
+      {
+        "type": "p",
+        "text": "gat_com_xuong_va_dau_vao"
+      },
+      {
+        "type": "h2",
+        "text": "de_enzyme_lam_viec"
+      },
+      {
+        "type": "p",
+        "text": "voi_noi_chien_bom_mot_lan"
+      },
+      {
+        "type": "h2",
+        "text": "gom_chen_rua_mot_luot"
+      },
+      {
+        "type": "p",
+        "text": "rua_mot_luot_sau_bua_an"
+      },
+      {
+        "type": "h2",
+        "text": "het_chai_thi_dem_cham_lai"
+      },
+      {
+        "type": "p",
+        "text": "phien_cho_xanh_an_giang_mo"
+      }
+    ],
+    "cta": [
+      {
+        "label": "dat_chai_rua_chen",
+        "className": "btn",
+        "href": "/lien-he",
+        "order": "sl1"
+      },
+      {
+        "label": "tinh_cho_nha_ban",
+        "className": "chu-link",
+        "href": "/cach-dung",
+        "order": null
+      }
+    ],
+    "related": [
+      "ngam-rau",
+      "noi-dau-mo"
+    ]
+  }
+]

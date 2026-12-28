@@ -1,0 +1,192 @@
+{
+  "nuoc-rua-chen": {
+    "title": "nuoc_rua_chen_nanozyme",
+    "desc": "cho_chen_dia_ly_tach_noi_2",
+    "heading": "nuoc_rua_chen_huu_co_sinh",
+    "intro": "danh_cho_bep_gia_dinh_nau",
+    "bullets": [
+      "rua_duoc_chen_dia_ly_tach",
+      "it_bot_nen_trang_nhanh_khong",
+      "khong_mui_huong_tong_hop_chi"
+    ],
+    "specs": [
+      [
+        "dung_tich",
+        "340ml_350g_voi_bom"
+      ],
+      [
+        "thanh_phan_chinh",
+        "enzyme_cam_chanh_tac"
+      ],
+      [
+        "mui",
+        "tinh_dau_vo_cam_va_tac"
+      ],
+      [
+        "do_bot",
+        "it_bot_trang_nhanh"
+      ]
+    ],
+    "order": "sl1",
+    "initial": 6,
+    "howTitle": "cach_dung",
+    "steps": [
+      [
+        "1_lan_bom",
+        "bom_vao_mieng_rua_hoac_chau"
+      ],
+      [
+        "30_giay",
+        "rua_nhu_binh_thuong_noi_chien"
+      ],
+      [
+        "trang_sach",
+        "trang_bang_nuoc_sach_it_bot"
+      ]
+    ],
+    "uses": {
+      "src": "/img/rua-chen-4.webp",
+      "alt": "chai_nuoc_rua_chen_nanozyme_tren_2",
+      "title": "mot_chai_cho_ca_bon_rua",
+      "items": [
+        [
+          "noi_chao_chien_xao",
+          "de_enzyme_tham_vao_lop_mo"
+        ],
+        [
+          "ly_tach_binh_sua",
+          "trang_nhanh_khong_de_lai_mang"
+        ],
+        [
+          "hop_nhua_tru_dong",
+          "sach_lop_mo_dong_lai_trong"
+        ],
+        [
+          "ban_bep_thot_go",
+          "pha_loang_roi_lau_nhu_binh"
+        ]
+      ]
+    },
+    "diffTitle": "hai_dong_khac_nhau_o_dau",
+    "diff": [
+      [
+        "rua_chen_dia_noi_chao",
+        "dong_rua_chen"
+      ],
+      [
+        "ngam_rau_cu_qua_truoc_khi",
+        "dong_rua_thuc_pham"
+      ],
+      [
+        "khu_tanh_ca_thit_song",
+        "ca_hai"
+      ],
+      [
+        "lau_ban_bep_thot_go",
+        "dong_rua_chen_pha_loang"
+      ]
+    ],
+    "both": {
+      "title": "them_chai_rua_thuc_pham_cho",
+      "text": "chai_nay_lo_chen_dia_chai",
+      "primary": "dat_ca_hai_chai",
+      "second": "xem_nuoc_rua_thuc_pham",
+      "href": "/nuoc-rua-thuc-pham"
+    }
+  },
+  "nuoc-rua-thuc-pham": {
+    "title": "nuoc_rua_thuc_pham_nanozyme",
+    "desc": "ngam_rua_rau_cu_trai_cay_2",
+    "heading": "nuoc_rua_thuc_pham_huu_co",
+    "intro": "dung_de_ngam_rua_rau_cu",
+    "bullets": [
+      "ngam_rau_la_trong_ba_phut",
+      "voi_ca_va_thit_xoa_deu",
+      "khong_de_lai_vi_la_tren"
+    ],
+    "specs": [
+      [
+        "dung_tich",
+        "340ml_voi_bom"
+      ],
+      [
+        "dung_cho",
+        "rau_cu_qua_thit_ca"
+      ],
+      [
+        "thanh_phan_chinh",
+        "enzyme_cam_chanh_tac"
+      ],
+      [
+        "sau_khi_ngam",
+        "trang_lai_bang_nuoc_sach"
+      ]
+    ],
+    "order": "sl2",
+    "initial": 1,
+    "howTitle": "cach_dung",
+    "steps": [
+      [
+        "3_phut",
+        "ngam_rau_la_trong_nuoc_da"
+      ],
+      [
+        "5_phut",
+        "ngam_cu_qua_cung_de_boc"
+      ],
+      [
+        "xoa_deu",
+        "xoa_len_ca_thit_roi_rua"
+      ]
+    ],
+    "uses": {
+      "src": "/img/rua-thuc-pham-5.webp",
+      "alt": "chai_nuoc_rua_thuc_pham_nanozyme_2",
+      "title": "tu_ro_rau_toi_con_ca",
+      "items": [
+        [
+          "rau_la",
+          "ngam_3_phut_roi_trang_sach"
+        ],
+        [
+          "cu_qua_cung",
+          "ngam_5_phut_de_boc_lop"
+        ],
+        [
+          "ca_thit_song",
+          "xoa_deu_roi_rua_lai_khong"
+        ],
+        [
+          "mon_nau_xong",
+          "khong_co_vi_la_con_lai"
+        ]
+      ]
+    },
+    "diffTitle": "hai_dong_khac_nhau_o_dau",
+    "diff": [
+      [
+        "rua_chen_dia_noi_chao",
+        "dong_rua_chen"
+      ],
+      [
+        "ngam_rau_cu_qua_truoc_khi",
+        "dong_rua_thuc_pham"
+      ],
+      [
+        "khu_tanh_ca_thit_song",
+        "ca_hai"
+      ],
+      [
+        "lau_ban_bep_thot_go",
+        "dong_rua_chen_pha_loang"
+      ]
+    ],
+    "both": {
+      "title": "them_chai_rua_chen_cho_du",
+      "text": "chai_nay_lo_rau_cu_va",
+      "primary": "dat_ca_hai_chai",
+      "second": "xem_nuoc_rua_chen",
+      "href": "/nuoc-rua-chen"
+    }
+  }
+}

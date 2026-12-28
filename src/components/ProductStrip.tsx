@@ -1,0 +1,44 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { getPathname, Link } from "@/i18n/navigation";
+import { initProductStrip } from "@/lib/productStrip";
+import { productImage, productPage, products } from "@/lib/products";
+
+const FILTERS = [["", "tat_ca"], ["rua-chen", "nuoc_rua_chen"], ["rua-thuc-pham", "nuoc_rua_thuc_pham"]] as const;
+
+export function ProductStrip() {
+  const t = useTranslations("site");
+  const locale = useLocale();
+  const [line, setLine] = useState("");
+  const day = useRef<HTMLDivElement>(null);
+  const filters = useRef<HTMLDivElement>(null);
+
+  useEffect(() => initProductStrip(day.current!, filters.current!), []);
+  useEffect(() => { day.current!.scrollLeft = 0; }, [line]);
+
+  return (
+    <section aria-labelledby="ten-nhan">
+      <div className="nhan-dau">
+        <div><h2 id="ten-nhan">{t("phan_loai_san_pham")}</h2><p>{t("chon_loai_ban_can_moi_loai")}</p></div>
+        <div className="loc" role="group" aria-label={t("loc_theo_loai_san_pham")} ref={filters}>
+          {FILTERS.map(([value, key]) => (
+            <button key={key} type="button" aria-pressed={line === value} onClick={() => setLine(value)}>
+              {t(key)} <b>{products.filter((p) => !value || p.line === value).length}</b>
+            </button>
+          ))}
+        </div>
+        <Link className="chu-link" href="/thu-vien-anh">{t("xem_tat_ca_san_pham")}</Link>
+      </div>
+      <div className="day" tabIndex={0} role="group" aria-label={t("cac_mau_chai_keo_ngang_de")} ref={day}>
+        {products.map((p) => (
+          <a key={`${p.line}-${p.n}`} href={`${getPathname({ href: productPage(p.line), locale })}#mau-${p.n}`} hidden={!!line && p.line !== line}>
+            <img className="tach" src={productImage(p)} alt={t(p.alt)} width={900} height={1200} loading="lazy" />
+            <h3>{t(p.name)}</h3>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
