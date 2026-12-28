@@ -27,7 +27,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     <html lang={locale} className={roboto.variable} data-scroll-behavior="smooth">
-      <body id="dau-trang">
+      {/* tiện ích trình duyệt hay chèn thuộc tính vào body trước khi React chạy */}
+      <body id="dau-trang" className="max-[701px]:pb-[calc(64px+env(safe-area-inset-bottom))]" suppressHydrationWarning>
         <NextIntlClientProvider>
           <Header />
           {children}

@@ -1,0 +1,12 @@
+/* Hai chai cuối trang nhô lên và nhún */
+.ruoc-chai{--cao:clamp(320px,34vw,500px);align-self:end;display:flex;justify-content:center;height:var(--cao);padding-right:5vw}
+.ruoc-chai img{width:auto;max-width:none;height:100%}
+.ruoc.toi .ruoc-chai img{animation:nho-len .8s cubic-bezier(.2,.8,.3,1) backwards}
+.ruoc.toi span+span img{animation-delay:.15s}
+@keyframes nho-len{from{opacity:0;transform:translateY(35%)}}
+/* trỏ chuột vào khung: hai chai nhún lên rồi lắc nhẹ, chai sau chậm hơn chai trước một nhịp */
+.ruoc-chai span{flex:none;display:block;height:135%;margin-inline:calc(var(--cao)*-.24);transform-origin:50% 75%}
+.ruoc-chai span+span{margin-top:5%}
+.ruoc.nhun span{animation:nhun .95s ease-in-out}
+.ruoc.nhun span+span{animation-delay:.14s}
+@keyframes nhun{20%{transform:translateY(-3.5%) rotate(-6deg)}45%{transform:translateY(0) rotate(5deg)}65%{transform:translateY(-2%) rotate(-3deg)}85%{transform:rotate(1.5deg)}}

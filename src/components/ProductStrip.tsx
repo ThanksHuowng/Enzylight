@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { getPathname, Link } from "@/i18n/navigation";
+import { FilterButton, filterRow } from "@/components/FilterButton";
 import { initProductStrip } from "@/lib/productStrip";
 import { Product, productPage } from "@/lib/products";
 
@@ -22,11 +23,11 @@ export function ProductStrip({ products }: { products: Product[] }) {
     <section aria-labelledby="ten-nhan">
       <div className="nhan-dau">
         <div><h2 id="ten-nhan">{t("phan_loai_san_pham")}</h2><p>{t("chon_loai_ban_can_moi_loai")}</p></div>
-        <div className="loc" role="group" aria-label={t("loc_theo_loai_san_pham")} ref={filters}>
+        <div className={`${filterRow} order-3 flex-[1_0_100%]`} role="group" aria-label={t("loc_theo_loai_san_pham")} ref={filters}>
           {FILTERS.map(([value, key]) => (
-            <button key={key} type="button" aria-pressed={line === value} onClick={() => setLine(value)}>
-              {t(key)} <b>{products.filter((p) => !value || p.line === value).length}</b>
-            </button>
+            <FilterButton key={key} aria-pressed={line === value} onClick={() => setLine(value)}>
+              {t(key)} <b className="ml-1.5 font-normal">{products.filter((p) => !value || p.line === value).length}</b>
+            </FilterButton>
           ))}
         </div>
         <Link className="chu-link" href="/thu-vien-anh">{t("xem_tat_ca_san_pham")}</Link>
