@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { getPathname, Link } from "@/i18n/navigation";
 import { initProductStrip } from "@/lib/productStrip";
-import { productImage, productPage, products } from "@/lib/products";
+import { Product, productPage } from "@/lib/products";
 
 const FILTERS = [["", "tat_ca"], ["rua-chen", "nuoc_rua_chen"], ["rua-thuc-pham", "nuoc_rua_thuc_pham"]] as const;
 
-export function ProductStrip() {
+export function ProductStrip({ products }: { products: Product[] }) {
   const t = useTranslations("site");
   const locale = useLocale();
   const [line, setLine] = useState("");
@@ -34,8 +34,8 @@ export function ProductStrip() {
       <div className="day" tabIndex={0} role="group" aria-label={t("cac_mau_chai_keo_ngang_de")} ref={day}>
         {products.map((p) => (
           <a key={`${p.line}-${p.n}`} href={`${getPathname({ href: productPage(p.line), locale })}#mau-${p.n}`} hidden={!!line && p.line !== line}>
-            <img className="tach" src={productImage(p)} alt={t(p.alt)} width={900} height={1200} loading="lazy" />
-            <h3>{t(p.name)}</h3>
+            <img className="tach" src={p.image} alt={p.alt} width={900} height={1200} loading="lazy" />
+            <h3>{p.name}</h3>
           </a>
         ))}
       </div>

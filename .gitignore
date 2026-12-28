@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# database thu nghiem tren may
+/.db/
+
+# prisma
+/src/generated/
+/uploads/
+!.env.example
