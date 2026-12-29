@@ -3,15 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { FilterButton, filterRow } from "@/components/FilterButton";
+import { LineActions } from "@/components/LineActions";
 import { getPathname, Link } from "@/i18n/navigation";
-import { formatPrice, Line, orderField, Product, productPage } from "@/lib/products";
+import { LINES } from "@/lib/lines";
+import { formatPrice, orderField, Product, productPage } from "@/lib/products";
 
-const LINES = [["", "tat_ca"], ["rua-chen", "nuoc_rua_chen"], ["rua-thuc-pham", "nuoc_rua_thuc_pham"]] as const;
+const FILTERS = [{ line: "", name: "tat_ca" }, ...LINES];
 const DISHES = [["dish", "chen_dia"], ["veg", "rau_cu"], ["meat", "thit_ca"]] as const;
-const GROUPS = [
-  { line: "rua-chen", title: "nuoc_rua_chen", text: "cho_chen_dia_ly_tach_noi", more: "xem_chi_tiet_nuoc_rua_chen" },
-  { line: "rua-thuc-pham", title: "nuoc_rua_thuc_pham", text: "ngam_rua_rau_cu_trai_cay", more: "xem_chi_tiet_nuoc_rua_thuc" },
-] as const;
 
 // bỏ dấu để gõ "rau cu" cũng ra "Rau củ"
 const words = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
@@ -43,15 +41,17 @@ export function ProductFilter({ products }: { products: Product[] }) {
   const pickDish = (value: string) => { setDish(dish === value ? "" : value); setLine(""); remember(""); };
 
   const typed = words(query);
+  // đang tìm theo tên hoặc theo món thì thu gọn phần đầu mỗi loại, để thấy ngay các chai tìm được
+  const searching = !!dish || typed.length > 0;
   const shown = products.filter((p) => {
-    const text = words([p.name, t(GROUPS.find((g) => g.line === p.line)!.title), p.keywords].join(" "));
+    const text = words([p.name, t(LINES.find((l) => l.line === p.line)!.name), p.keywords].join(" "));
     return (!line || p.line === line) && (!dish || p.dishes.includes(dish)) && typed.every((w) => text.some((x) => x.startsWith(w)));
   });
 
   return (
     <>
       <div className="grid justify-items-start gap-5 px-(--le) pt-[clamp(40px,5vw,72px)] pb-[clamp(48px,5vw,72px)]">
-        <h1>{t("phan_loai_san_pham")}</h1>
+        <h1>{t("san_pham_cua_enzylight")}</h1>
         <p>{t("hai_loai_nanozyme_cho_hai_viec")}</p>
         <form className="relative mt-2 w-full max-w-[560px]" role="search" onSubmit={(e) => { e.preventDefault(); input.current?.blur(); }}>
           <svg className="net pointer-events-none absolute top-[17px] left-5 w-[22px] text-la" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
@@ -59,9 +59,9 @@ export function ProductFilter({ products }: { products: Product[] }) {
         </form>
         <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2.5"><span className="min-w-[8.4em] font-bold max-[701px]:flex-[1_0_100%]">{t("theo_loai")}</span>
           <div className={filterRow} role="group" aria-label={t("loc_theo_loai_san_pham")}>
-            {LINES.map(([value, key]) => (
-              <FilterButton key={key} aria-pressed={!dish && line === value} onClick={() => pickLine(value)}>
-                {t(key)} <b className="ml-1.5 font-normal">{products.filter((p) => !value || p.line === value).length}</b>
+            {FILTERS.map(({ line: value, name }) => (
+              <FilterButton key={value} aria-pressed={!dish && line === value} onClick={() => pickLine(value)}>
+                {t(name)} <b className="ml-1.5 font-normal">{products.filter((p) => !value || p.line === value).length}</b>
               </FilterButton>
             ))}
           </div>
@@ -76,13 +76,22 @@ export function ProductFilter({ products }: { products: Product[] }) {
         <p className="font-bold text-chu" aria-live="polite">{ui("productCount", { n: shown.length })}</p>
       </div>
 
-      {GROUPS.map((g, i) => {
+      {LINES.map((g, i) => {
         const items = shown.filter((p) => p.line === g.line);
         return (
           <div key={g.line} style={{ display: "contents" }}>
             {i > 0 && items.length > 0 && shown.length > items.length && <hr className="mx-(--le) mt-0 mb-[clamp(48px,5vw,72px)] h-0 border-0 border-t-2 border-solid border-la" />}
             <section className="px-(--le) pt-0 pb-[clamp(48px,5vw,72px)]" id={g.line} hidden={!items.length}>
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-10 gap-y-2.5 pb-8 max-[701px]:grid-cols-[minmax(0,1fr)]"><h2 className="col-span-full">{t(g.title)}</h2><p>{t(g.text)}</p><Link className="chu-link" href={productPage(g.line as Line)}>{t(g.more)}</Link></div>
+              <div className={searching ? "mb-7" : "grid grid-cols-[minmax(0,.8fr)_minmax(0,1fr)] grid-rows-[auto_1fr] gap-x-[clamp(28px,5vw,84px)] gap-y-4 max-[701px]:grid-cols-[36%_minmax(0,1fr)] max-[701px]:grid-rows-none max-[701px]:gap-x-[18px] max-[701px]:gap-y-3.5"}>
+                {!searching && (
+                  <Link className="row-[1/3] block overflow-hidden rounded-[10px_10px_10px_clamp(60px,9vw,140px)] max-[701px]:row-auto max-[701px]:rounded-[10px_10px_10px_40px]" href={productPage(g.line)} tabIndex={-1} aria-hidden="true">
+                    <img className="tach aspect-[1/.98] h-auto w-full max-[701px]:aspect-[3/4]" src={g.image} alt={t(g.alt)} width={900} height={1200} />
+                  </Link>
+                )}
+                <div className="mt-[clamp(0px,2vw,28px)] grid content-start gap-3.5 max-[701px]:mt-0 max-[701px]:content-center max-[701px]:gap-2"><h2>{t(g.name)}</h2><p>{t(g.text)}</p></div>
+                {!searching && <LineActions line={g} className="content-start gap-5" />}
+              </div>
+              {!searching && <h3 className="mt-[clamp(36px,4vw,56px)] mb-6 text-[clamp(20px,1.8vw,26px)]">{t("cac_mau_chai")}</h3>}
               <ul className="grid grid-cols-3 gap-x-[clamp(16px,2.4vw,36px)] gap-y-12 max-[701px]:grid-cols-2 max-[701px]:gap-x-3.5 max-[701px]:gap-y-8">
                 {items.map((p) => (
                   <li key={p.n}>

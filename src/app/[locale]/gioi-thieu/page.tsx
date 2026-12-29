@@ -10,6 +10,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">) {
   return pageMetadata(t("gioi_thieu"), t("enzylight_u_vo_cam_chanh_tac"));
 }
 
+const STEPS = [["gom_vo", "tu_vua_trai_cay_trong_vung"], ["u_thanh_enzyme", "tai_xuong_o_an_chau_an"], ["loc_va_pha", "theo_cong_thuc_boc_tach_dau"], ["kiem_tra_tung_me", "ve_do_ph_va_kha_nang"]] as const;
+const FACTS = [["dia_chi", "239_le_loi_hoa_phu_3"], ["gio_mo_cua", "thu_hai_den_thu_bay_7g30"], ["nguyen_lieu", "vo_cam_chanh_tac_tu_vua"], ["kiem_tra", "do_ph_va_kha_nang_khu"], ["mua_hang", "tai_xuong_giao_trong_tinh_gui"], ["phien_cho_xanh", "thu_bay_hang_tuan_co_cham"]] as const;
+// số lẻ đứng bên trái ảnh, số chẵn đứng bên phải
+const PROMISES = [["huu_co_vi_sinh_minh_bach", "thanh_phan_in_du_tren_nhan"], ["an_toan_cho_suc_khoe", "dung_duoc_tren_be_mat_tiep"], ["phan_huy_sinh_hoc", "lam_tu_enzyme_vo_trai_cay"], ["khong_tay_rua_cong_nghiep", "khong_dung_chat_tay_cong_nghiep"]] as const;
+
 export default function Page({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
   setRequestLocale(locale);
@@ -18,107 +23,62 @@ export default function Page({ params }: PageProps<"/[locale]">) {
   return (
     <div className="trang-con">
       <main id="noi-dung">
-        <section className="grid gap-5 pt-[clamp(40px,5vw,72px)] pb-[clamp(40px,5vw,64px)]">
-          <h1 className="max-w-[15em]">
+        <section className="grid justify-items-center gap-5 pt-[clamp(28px,3.4vw,52px)] pb-[clamp(44px,5vw,72px)] text-center">
+          <h1>
             {t("chung_toi_lam_enzyme_sach_tai")}
           </h1>
-          <p className="text-[clamp(17px,1.4vw,20px)]">
+          <p className="max-w-[46em] text-[clamp(17px,1.4vw,20px)]">
             {t("cong_ty_tnhh_tmdv_quoc_te")}
           </p>
+          <picture className="mt-[clamp(8px,1.4vw,20px)] w-full">
+            <source media="(max-width:700px)" srcSet="/img/hang-chai-nho.webp" width={900} height={760} />
+            <img className="h-auto w-full rounded-[10px_10px_clamp(60px,9vw,140px)_10px] bg-[linear-gradient(#edf4ea,#dce9d8)]" src="/img/hang-chai.webp" alt={t("cac_mau_chai_nanozyme_dung_thanh")} width={2000} height={800} />
+          </picture>
         </section>
-        <section id="nguon-goc" className="grid grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] items-center gap-x-[7vw] gap-y-10 pt-0 max-[821px]:grid-cols-[minmax(0,1fr)]">
-          <img className="aspect-[1/1.14] h-auto w-full rounded-tr-[clamp(60px,9vw,140px)] object-cover object-[50%_0]" src="/img/rua-chen-4.webp" alt={t("chai_nanozyme_nhan_giay_kraft_tren")} width={896} height={1200} />
-          <div>
-            <h2 className="mb-8">
-              {t("vo_cam_chanh_tac_mien_tay")}
-            </h2>
-            <ol className="m-0 list-none p-0">
-              <li className="border-0 border-t border-solid border-ke py-5 text-phu">
-                <b className="text-la">
-                  {t("gom_vo")}
-                </b>
-                {" "}
-                {t("tu_vua_trai_cay_trong_vung")}
-              </li>
-              <li className="border-0 border-t border-solid border-ke py-5 text-phu">
-                <b className="text-la">
-                  {t("u_thanh_enzyme")}
-                </b>
-                {" "}
-                {t("tai_xuong_o_an_chau_an")}
-              </li>
-              <li className="border-0 border-t border-solid border-ke py-5 text-phu">
-                <b className="text-la">
-                  {t("loc_va_pha")}
-                </b>
-                {" "}
-                {t("theo_cong_thuc_boc_tach_dau")}
-              </li>
-              <li className="border-0 border-t border-solid border-ke py-5 text-phu">
-                <b className="text-la">
-                  {t("kiem_tra_tung_me")}
-                </b>
-                {" "}
-                {t("ve_do_ph_va_kha_nang")}
-              </li>
-            </ol>
-          </div>
+        <section id="nguon-goc" className="grid gap-[clamp(24px,2.6vw,36px)] pt-0">
+          <h2>
+            {t("vo_cam_chanh_tac_mien_tay")}
+          </h2>
+          <ol className="m-0 grid list-none grid-cols-4 gap-x-[clamp(20px,2.6vw,40px)] gap-y-0 p-0 max-[821px]:grid-cols-[minmax(0,1fr)]">
+            {STEPS.map(([head, text]) => (
+              <li key={head} className="border-0 border-t-2 border-solid border-la py-5"><b className="mb-1.5 block text-[19px] text-la">{t(head)}</b> {t(text)}</li>
+            ))}
+          </ol>
         </section>
-        <section className="grid grid-cols-2 gap-x-[7vw] gap-y-12 pt-0 max-[821px]:grid-cols-[minmax(0,1fr)]">
-          <div>
-            <h2 className="mb-[18px] text-[clamp(26px,2.6vw,38px)]">
+        <section id="xuong" className="grid grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] items-center gap-x-[7vw] gap-y-10 pt-0 max-[821px]:grid-cols-[minmax(0,1fr)]">
+          <div className="grid justify-items-start gap-[22px]">
+            <h2>
               {t("xuong_o_an_chau")}
             </h2>
             <p>
-              {t("xuong_dat_tai_239_le_loi")}
+              {t("vo_trai_cay_duoc_u_loc")}
             </p>
+            <div className="nut">
+              <a className="btn" href="tel:0919506676">{t("goi_0919_506_676")}</a>
+              <Link className="chu-link" href="/lien-he">{t("dat_hang")}</Link>
+            </div>
           </div>
-          <div>
-            <h2 className="mb-[18px] text-[clamp(26px,2.6vw,38px)]">
-              {t("nguoi_mua_nanozyme")}
-            </h2>
-            <p>
-              {t("nguoi_mua_nanozyme_thuong_la_nguoi")}
-            </p>
-          </div>
+          <dl className="m-0">
+            {FACTS.map(([term, value]) => (
+              <div key={term} className="grid grid-cols-[150px_minmax(0,1fr)] gap-x-6 gap-y-1 border-0 border-t border-solid border-ke py-[18px] last:border-b max-[621px]:grid-cols-[minmax(0,1fr)] max-[621px]:py-3.5">
+                <dt className="text-phu">{t(term)}</dt>
+                <dd className="m-0 font-bold">{t(value)}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
-        <section className="grid justify-items-start gap-[clamp(28px,3.4vw,44px)] bg-dam text-white">
-          <h2>
+        <section className="grid gap-[clamp(24px,3vw,40px)] bg-dam py-[clamp(56px,6vw,88px)] text-white">
+          <h2 className="text-center max-[821px]:text-left">
             {t("bon_cam_ket_chung_toi_ghi")}
           </h2>
-          <ul className="grid w-full grid-cols-2 gap-x-[7vw] gap-y-0 max-[821px]:grid-cols-[minmax(0,1fr)]">
-            <li className="border-0 border-t border-solid border-[rgba(255,255,255,.28)] py-[26px]">
-              <h3 className="mb-2 text-white">
-                {t("huu_co_vi_sinh_minh_bach")}
-              </h3>
-              <p className="text-[#dbe8d9]">
-                {t("thanh_phan_in_du_tren_nhan")}
-              </p>
-            </li>
-            <li className="border-0 border-t border-solid border-[rgba(255,255,255,.28)] py-[26px]">
-              <h3 className="mb-2 text-white">
-                {t("an_toan_cho_suc_khoe")}
-              </h3>
-              <p className="text-[#dbe8d9]">
-                {t("dung_duoc_tren_be_mat_tiep")}
-              </p>
-            </li>
-            <li className="border-0 border-t border-solid border-[rgba(255,255,255,.28)] py-[26px]">
-              <h3 className="mb-2 text-white">
-                {t("phan_huy_sinh_hoc")}
-              </h3>
-              <p className="text-[#dbe8d9]">
-                {t("lam_tu_enzyme_vo_trai_cay")}
-              </p>
-            </li>
-            <li className="border-0 border-t border-solid border-[rgba(255,255,255,.28)] py-[26px]">
-              <h3 className="mb-2 text-white">
-                {t("khong_tay_rua_cong_nghiep")}
-              </h3>
-              <p className="text-[#dbe8d9]">
-                {t("khong_dung_chat_tay_cong_nghiep")}
-              </p>
-            </li>
+          <img className="col-start-1 row-start-2 h-auto w-[clamp(260px,29vw,400px)] justify-self-center [filter:drop-shadow(0_20px_22px_rgba(0,0,0,.28))] max-[821px]:w-[min(300px,78vw)]" src="/img/cam-chanh-tac.webp" alt={t("cam_bo_doi_chanh_va_tac")} width={900} height={939} loading="lazy" />
+          <ul className="col-start-1 row-start-2 grid auto-rows-[1fr] grid-cols-2 gap-x-[clamp(300px,32vw,440px)] gap-y-[clamp(36px,5vw,72px)] self-center max-[821px]:row-start-3 max-[821px]:auto-rows-auto max-[821px]:grid-cols-[minmax(0,1fr)] max-[821px]:gap-0">
+            {PROMISES.map(([head, text], i) => (
+              <li key={head} className={`self-start max-[821px]:border-0 max-[821px]:border-t max-[821px]:border-solid max-[821px]:border-[rgba(255,255,255,.28)] max-[821px]:py-5 ${i % 2 ? "" : "text-right max-[821px]:text-left"}`}>
+                <h3 className="mb-2.5 text-white">{t(head)}</h3>
+                <p className={`max-w-[21em] text-[#dbe8d9] max-[821px]:max-w-none ${i % 2 ? "" : "ml-auto max-[821px]:ml-0"}`}>{t(text)}</p>
+              </li>
+            ))}
           </ul>
         </section>
         <section className="grid justify-items-start gap-[clamp(28px,3.4vw,44px)]">
