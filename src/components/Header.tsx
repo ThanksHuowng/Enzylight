@@ -51,7 +51,7 @@ export function Header() {
         <nav id="menu" aria-label={t("menu_chinh")} className={`ml-auto flex gap-8 max-[941px]:order-3 max-[941px]:m-0 max-[941px]:flex-[1_0_100%] max-[941px]:flex-col max-[941px]:gap-0 max-[941px]:pb-3 ${menu ? "" : "max-[941px]:hidden"}`}>
           <Link className={navLink} href="/gioi-thieu" aria-current={current("/gioi-thieu")} onClick={close}>{t("gioi_thieu")}</Link>
           <div className="group relative flex items-center max-[941px]:flex-wrap" ref={subRef}>
-            <Link className={`${navLink} max-[941px]:flex-1`} href="/san-pham" aria-current={current("/san-pham") ?? (pathname.startsWith("/nuoc-rua") || pathname === "/thu-vien-anh" ? "true" : undefined)} onClick={close}>{t("san_pham")}</Link>
+            <a className={`${navLink} max-[941px]:flex-1`} href={list} aria-current={current("/thu-vien-anh") ?? (pathname.startsWith("/nuoc-rua") || pathname === "/san-pham" ? "true" : undefined)} onClick={close}>{t("san_pham")}</a>
             <button className="grid h-11 w-[30px] cursor-pointer place-items-center border-0 bg-transparent p-0 text-inherit max-[941px]:h-[50px] max-[941px]:w-[52px]" type="button" aria-label={t("mo_danh_muc_san_pham")} aria-expanded={sub} aria-controls="menu-con" onClick={() => setSub(!sub)}>
               <svg className={`w-4 fill-none stroke-current stroke-[2.5] transition-transform duration-150 [stroke-linecap:round] [stroke-linejoin:round] min-[941px]:group-hover:rotate-180 max-[941px]:w-5 ${sub ? "rotate-180" : ""}`} viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
             </button>

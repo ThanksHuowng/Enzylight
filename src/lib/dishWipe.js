@@ -18,6 +18,7 @@ const cn = nho.getContext('2d', { willReadFrequently: true }); cn.imageSmoothing
 
 let canh = 0, tong = 0, sach = false, luot = 0;
 let hang = [], truoc = null, bong = [], moi = [], chay = false;      // hang: các điểm chờ lau; moi: bọt vừa xịt đang phồng
+let dangGiup = false;                             // đang tự rửa: rê chuột ngang đĩa không làm dừng, bấm vào đĩa mới dừng
 let camChai = false, coXa = false, soXit = 0, goc = null, nhipXit = 0, tuChai = false;
 
 const LOI = s.loi;
@@ -236,16 +237,17 @@ function lauTheo(e) {
 }
 on(dia, 'pointerdown', (e) => {
   if (camChai) return;
-  luot++; nhaTay(); dia.setPointerCapture(e.pointerId); lauTheo(e);
+  dangGiup = false; luot++; nhaTay(); dia.setPointerCapture(e.pointerId); lauTheo(e);
   if (!coXa) { chai.classList.remove('nhac'); void chai.offsetWidth; chai.classList.add('nhac'); }
 });
 on(dia, 'pointermove', (e) => {
-  if (camChai || (e.pointerType !== 'mouse' && !e.buttons)) return;
+  if (camChai || dangGiup || (e.pointerType !== 'mouse' && !e.buttons)) return;
   luot++; lauTheo(e);
 });
-for (const t of ['pointerup', 'pointerleave', 'pointercancel']) on(dia, t, nhaTay);
+for (const t of ['pointerup', 'pointerleave', 'pointercancel']) on(dia, t, () => { if (!dangGiup) nhaTay(); });
 
 on($('rua-giup'), 'click', () => {
+  if (dangGiup) return;
   if (camChai) traChai();
   if (coXa) { ruaGiup(); return; }
   nhacChai();                                     // chưa có nước rửa thì xịt vài cái trước
@@ -265,14 +267,17 @@ function ruaGiup() {
     const bk = Math.min(0.465, g * 0.0191);
     duong.push([0.5 + bk * Math.cos(g), 0.5 + bk * Math.sin(g)]);
   }
-  if (itCuDong.matches) { for (const d of duong) lau(...d); return; }
-  let t = 0;
-  const chayTiep = () => {
-    if (cua !== luot) return;
-    for (let k = 0; k < 3 && t < duong.length; k++) lau(...duong[t++]);
-    if (t < duong.length) requestAnimationFrame(chayTiep);
+  // luôn chạy cho người dùng thấy, kể cả khi máy tắt hiệu ứng, vì họ tự bấm nút; tính theo giờ để máy nào cũng rửa trong 3,6 giây
+  dangGiup = true;
+  let t = 0, dau0 = 0;
+  const chayTiep = (gio) => {
+    if (cua !== luot) { dangGiup = false; return; }
+    dau0 ||= gio;
+    const toi = Math.min(duong.length, Math.ceil((gio - dau0) / 3600 * duong.length));
+    while (t < toi) lau(...duong[t++]);
+    if (t < duong.length) requestAnimationFrame(chayTiep); else { dangGiup = false; nhaTay(); }
   };
-  chayTiep();
+  requestAnimationFrame(chayTiep);
 }
 let rongCu = 0;
 const size = new ResizeObserver(() => { goc = null; if (Math.abs(dia.clientWidth - rongCu) > 2) { rongCu = dia.clientWidth; if (!sach) lamBan(); } });
