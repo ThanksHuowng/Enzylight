@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">) {
 }
 
 const STEPS = [["gom_vo", "tu_vua_trai_cay_trong_vung"], ["u_thanh_enzyme", "tai_xuong_o_an_chau_an"], ["loc_va_pha", "theo_cong_thuc_boc_tach_dau"], ["kiem_tra_tung_me", "ve_do_ph_va_kha_nang"]] as const;
-const FACTS = [["dia_chi", "239_le_loi_hoa_phu_3"], ["gio_mo_cua", "thu_hai_den_thu_bay_7g30"], ["nguyen_lieu", "vo_cam_chanh_tac_tu_vua"], ["kiem_tra", "do_ph_va_kha_nang_khu"], ["mua_hang", "tai_xuong_giao_trong_tinh_gui"], ["phien_cho_xanh", "thu_bay_hang_tuan_co_cham"]] as const;
+const FACTS = [["dia_chi", "239_le_loi_hoa_phu_3"], ["gio_mo_cua", "thu_hai_den_thu_bay_7g30"], ["nguyen_lieu", "vo_cam_chanh_tac_tu_vua"], ["kiem_tra", "do_ph_va_kha_nang_khu"], ["mua_hang", "tai_xuong_giao_trong_tinh_gui"]] as const;
 // số lẻ đứng bên trái ảnh, số chẵn đứng bên phải
 const PROMISES = [["huu_co_vi_sinh_minh_bach", "thanh_phan_in_du_tren_nhan"], ["an_toan_cho_suc_khoe", "dung_duoc_tren_be_mat_tiep"], ["phan_huy_sinh_hoc", "lam_tu_enzyme_vo_trai_cay"], ["khong_tay_rua_cong_nghiep", "khong_dung_chat_tay_cong_nghiep"]] as const;
 
