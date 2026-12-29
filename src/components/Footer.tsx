@@ -47,9 +47,6 @@ export function Footer() {
           <Link className={item} href="/bai-viet">
             {t("bai_viet")}
           </Link>
-          <Link className={item} href="/su-kien">
-            {t("su_kien")}
-          </Link>
           <Link className={item} href="/lien-he">
             {t("dat_hang")}
           </Link>
