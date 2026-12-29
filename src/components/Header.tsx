@@ -13,7 +13,6 @@ const round = "rounded-full border-0 font-site cursor-pointer";
 const NAV = [
   { href: "/cach-dung", key: "cach_dung" },
   { href: "/bai-viet", key: "bai_viet" },
-  { href: "/su-kien", key: "su_kien" },
 ] as const;
 
 export function Header() {

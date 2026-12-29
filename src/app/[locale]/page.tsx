@@ -20,7 +20,7 @@ const load = cache((locale: string) => Promise.all([getProducts(locale), getArti
 
 const STATS = [["1_lan_bom", "rua_khoang_muoi_chen_dia"], ["3_phut", "ngam_rau_la_roi_trang_sach"], ["340ml", "moi_chai_co_san_voi_bom"], ["an_giang", "u_tu_vo_cam_chanh_tac"]] as const;
 const REASONS = [["boc_tach_dau_mo", "enzyme_cat_lop_dau_bam_tren"], ["khu_mui_tanh", "sach_mui_ca_thit_song_tren"], ["diu_voi_da_tay", "khong_kiem_manh_nen_diu_tay"]] as const;
-const PAGES = [["/cach-dung", "cach_dung", "chon_mon_can_rua_de_biet"], ["/gioi-thieu", "gioi_thieu", "tu_vo_cam_chanh_tac_mien"], ["/su-kien", "su_kien", "phien_cho_xanh_thu_bay_va"]] as const;
+const PAGES = [["/cach-dung", "cach_dung", "chon_mon_can_rua_de_biet"], ["/gioi-thieu", "gioi_thieu", "tu_vo_cam_chanh_tac_mien"]] as const;
 
 export const dynamic = "force-dynamic";
 
