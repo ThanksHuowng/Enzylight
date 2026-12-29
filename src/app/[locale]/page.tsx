@@ -2,13 +2,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { cache, use } from "react";
 import { ArticleGrid } from "@/components/ArticleCard";
-import { ProductLines } from "@/components/ProductLines";
 import { getArticles, getProducts } from "@/lib/content";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import { DishWipe } from "@/components/DishWipe";
 import { HeroSwitch } from "@/components/HeroSwitch";
-import { ProductStrip } from "@/components/ProductStrip";
+import { ProductGrid } from "@/components/ProductGrid";
 import { BothBottles } from "@/components/BothBottles";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">) {
@@ -45,10 +44,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
           </ul>
         </section>
       <DishWipe />
-        <section className="px-(--le) pt-[clamp(64px,8vw,120px)] pb-[clamp(32px,4vw,56px)]">
-          <h2>{t("hai_chai_du_cho_ca_can")}</h2>
-        </section>
-        <ProductLines heading="h3" copy={[{ text: t("cho_chen_dia_ly_tach_noi"), points: [t("it_bot_nen_trang_nhanh_do"), t("khong_de_lai_mang_tron_tren"), t("chi_co_mui_tinh_dau_vo")] }, { text: t("cho_rau_la_cu_qua_trai"), points: [t("rau_la_ngam_3_phut_cu"), t("khu_mui_tanh_cua_ca_va"), t("khong_de_lai_vi_la_sau")] }]} />
+      <ProductGrid products={products} />
         <section className="grid grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] items-center gap-[7vw] px-(--le) py-[clamp(72px,10vw,150px)] max-[701px]:grid-cols-[minmax(0,1fr)] max-[701px]:gap-10">
           <img className="aspect-[1/1.14] h-auto w-full rounded-tr-[clamp(60px,9vw,140px)] object-cover object-[50%_0]" src="/img/rua-chen-4.webp" alt={t("chai_nanozyme_nhan_giay_nau_tren")} width={896} height={1200} loading="lazy" />
           <div>
@@ -63,8 +59,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
             </ul>
           </div>
         </section>
-      <ProductStrip products={products} />
-        <section className="px-(--le) py-[clamp(64px,8vw,120px)]">
+        <section className="px-(--le) pt-0 pb-[clamp(64px,8vw,120px)]">
           <ul>
             {PAGES.map(([href, title, text]) => (
               <li key={href} className="last:[&>a]:border-b">
