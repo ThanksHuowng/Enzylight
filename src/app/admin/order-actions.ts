@@ -11,8 +11,16 @@ const id = z.coerce.number().int().positive();
 export async function setOrderStatus(form: FormData) {
   await requireAdmin();
   const v = z.object({ id, status: z.enum(Object.keys(ORDER_STATUS) as [keyof typeof ORDER_STATUS]) }).parse(Object.fromEntries(form));
-  await prisma.order.update({ where: { id: v.id }, data: { status: v.status } });
-  revalidatePath("/admin/don-hang");
+  await prisma.$transaction(async (tx) => {
+    // đơn đã huỷ thì không mở lại, để kho và tiền không bị tính hai lần
+    const changed = await tx.order.updateMany({ where: { id: v.id, status: { not: "CANCELLED" } }, data: { status: v.status } });
+    if (changed.count === 0 || v.status !== "CANCELLED") return;
+    const sold = await tx.stockMovement.findMany({ where: { orderId: v.id, reason: "SALE" } });
+    if (sold.length) await tx.stockMovement.createMany({ data: sold.map((m) => ({ productId: m.productId, quantity: -m.quantity, reason: "RETURN" as const, orderId: v.id, note: "Huỷ đơn" })) });
+    await tx.payment.updateMany({ where: { orderId: v.id, status: "PAID" }, data: { status: "REFUNDED" } });
+    await tx.invoice.updateMany({ where: { orderId: v.id, status: "ISSUED" }, data: { status: "CANCELLED", cancelledAt: new Date() } });
+  });
+  revalidatePath("/admin", "layout");
 }
 
 export async function setRequestStatus(form: FormData) {

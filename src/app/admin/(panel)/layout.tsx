@@ -6,8 +6,12 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   await requireAdmin();
   return (
     <>
-      <nav className="flex gap-6 bg-green-900 px-6 py-4 font-bold text-white">
+      <nav className="flex flex-wrap gap-x-6 gap-y-2 print:hidden bg-green-900 px-6 py-4 font-bold text-white">
+        <Link href="/admin/ban-hang">Bán hàng</Link>
         <Link href="/admin/don-hang">Đơn hàng</Link>
+        <Link href="/admin/hoa-don">Hóa đơn</Link>
+        <Link href="/admin/khach-hang">Khách</Link>
+        <Link href="/admin/kho">Kho</Link>
         <Link href="/admin/dai-ly">Đại lý</Link>
         <Link href="/admin/san-pham">Sản phẩm</Link>
         <Link href="/admin/bai-viet">Bài viết</Link>
