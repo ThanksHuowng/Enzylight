@@ -1,4 +1,4 @@
-const box = "w-full rounded-lg border border-gray-400 bg-white px-3 py-2";
+import { input as box } from "./ui";
 
 export function Field({ label, name, value, rows, ...rest }: { label: string; name: string; value?: string | number; rows?: number; type?: string; required?: boolean; inputMode?: "numeric" }) {
   return (

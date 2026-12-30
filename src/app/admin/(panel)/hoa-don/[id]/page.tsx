@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { ReceiptText } from "lucide-react";
+import { card, PageHeader } from "@/components/admin/ui";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -14,7 +16,8 @@ export default async function Page({ params }: PageProps<"/admin/hoa-don/[id]">)
 
   return (
     <>
-      <article className="mb-4 rounded-xl border border-gray-200 bg-white p-6 print:border-0 print:p-0">
+      <div className="print:hidden"><PageHeader icon={ReceiptText} title={invoice.number} back="/admin/hoa-don"><PrintButton /></PageHeader></div>
+      <article className={`${card} overflow-x-auto p-6 print:overflow-visible print:border-0 print:p-0 print:shadow-none`}>
         <p className="font-bold">Công ty TNHH TMDV Quốc Tế Agriculture Hitech-USA</p>
         <p className="text-sm">239 Lê Lợi, Hoà Phú 3, xã An Châu, tỉnh An Giang · 0919.506.676</p>
         <h1 className="mt-4 text-2xl font-bold">Phiếu bán hàng {invoice.number}</h1>
@@ -32,7 +35,6 @@ export default async function Page({ params }: PageProps<"/admin/hoa-don/[id]">)
         <p className="mt-3 text-right text-lg font-bold">Tổng cộng: {formatPrice(invoice.total)}</p>
         <p className="mt-6 text-sm text-gray-600">Phiếu bán hàng nội bộ, không phải hóa đơn điện tử theo quy định thuế.</p>
       </article>
-      <PrintButton />
     </>
   );
 }

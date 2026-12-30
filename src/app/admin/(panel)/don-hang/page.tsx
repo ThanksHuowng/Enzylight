@@ -1,4 +1,6 @@
+import { Banknote, CircleDollarSign, Droplets, MapPin, Phone, ReceiptText, ShoppingBag, Sprout, Users } from "lucide-react";
 import { StatusForm } from "@/components/admin/StatusForm";
+import { Badge, card, Empty, PageHeader, secondary, type Tone } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatPrice } from "@/lib/products";
@@ -28,32 +30,51 @@ export default async function Page() {
     ["Tổng số khách", customers],
   ];
 
+  const icons = [ShoppingBag, Droplets, Sprout, CircleDollarSign, Users];
+  const tone: Record<keyof typeof ORDER_STATUS, Tone> = { NEW: "amber", CONFIRMED: "blue", SHIPPING: "blue", COMPLETED: "green", CANCELLED: "red" };
+
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Đơn hàng</h1>
-      <dl className="mb-2 grid grid-cols-2 gap-3 md:grid-cols-5">
-        {stats.map(([label, value]) => (
-          <div key={label} className="rounded-xl border border-gray-200 bg-white p-3"><dt className="text-sm text-gray-500">{label}</dt><dd className="text-2xl font-bold">{value}</dd></div>
-        ))}
+      <PageHeader icon={ShoppingBag} title="Đơn hàng" hint="Số liệu 30 ngày gần nhất, không tính đơn đã huỷ" />
+      <dl className="mb-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+        {stats.map(([name, value], i) => {
+          const Icon = icons[i];
+          return (
+            <div key={name} className={`${card} p-4`}>
+              <dt className="flex items-center justify-between gap-2 text-sm text-gray-500">{name}<Icon className="size-5 shrink-0 text-green-700" aria-hidden /></dt>
+              <dd className="mt-2 text-2xl font-bold">{value}</dd>
+            </div>
+          );
+        })}
       </dl>
-      <p className="mb-5 text-sm text-gray-500">Không tính đơn đã huỷ. Đơn đặt trên web chưa có giá, nên doanh thu chỉ cộng những đơn đã có tiền.</p>
-      {orders.length === 0 && <p>Chưa có đơn nào.</p>}
+      <p className="mb-5 text-sm text-gray-500">Đơn đặt trên web chưa có giá, nên doanh thu chỉ cộng những đơn đã có tiền.</p>
+      {orders.length === 0 && <Empty icon={ShoppingBag}>Chưa có đơn nào.</Empty>}
       <ul className="grid gap-3">
         {orders.map((o) => (
-          <li key={o.id} className="rounded-xl border border-gray-200 bg-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div><b>{o.code}</b> <span className="text-sm text-gray-500">{when(o.createdAt)} · {o.source === "WEB" ? "đặt trên web" : "bán tại quầy"}</span></div>
-              <StatusForm action={setOrderStatus} id={o.id} value={o.status} options={ORDER_STATUS} />
+          <li key={o.id} className={`${card} p-4`}>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <b>{o.code}</b>
+              <Badge tone={tone[o.status]}>{ORDER_STATUS[o.status]}</Badge>
+              <Badge>{o.source === "WEB" ? "Đặt trên web" : "Bán tại quầy"}</Badge>
+              <span className="text-sm text-gray-500">{when(o.createdAt)}</span>
+              <div className="ml-auto"><StatusForm action={setOrderStatus} id={o.id} value={o.status} options={ORDER_STATUS} /></div>
             </div>
-            <p className="mt-2">{o.shipName ?? "Khách lẻ tại quầy"}{o.shipPhone && <> · <a className="underline" href={`tel:${o.shipPhone}`}>{o.shipPhone}</a></>}{o.shipAddress && ` · ${o.shipAddress}`}</p>
-            <p>{o.items.map((i) => `${i.quantity} chai ${i.line ? LINE[i.line as keyof typeof LINE] : i.productName}`).join(", ")} · <b>{o.total ? formatPrice(o.total) : "Chưa báo giá"}</b></p>
-            {o.note && <p className="text-gray-600">Lời nhắn: {o.note}</p>}
-            {(o.invoice || (o.total > 0 && o.status !== "CANCELLED")) && (
-              <form action={issueInvoice} className="mt-2">
-                <input type="hidden" name="orderId" value={o.id} />
-                <button type="submit" className="font-semibold text-green-800 underline">{o.invoice ? `Xem hóa đơn ${o.invoice.number}` : "Xuất hóa đơn"}</button>
-              </form>
-            )}
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+              <span className="font-semibold">{o.shipName ?? "Khách lẻ tại quầy"}</span>
+              {o.shipPhone && <a className="inline-flex items-center gap-1.5 hover:underline" href={`tel:${o.shipPhone}`}><Phone className="size-4 text-gray-400" aria-hidden />{o.shipPhone}</a>}
+              {o.shipAddress && <span className="inline-flex items-center gap-1.5"><MapPin className="size-4 text-gray-400" aria-hidden />{o.shipAddress}</span>}
+            </div>
+            {o.note && <p className="mt-1 text-gray-600">Lời nhắn: {o.note}</p>}
+            <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-gray-100 pt-3">
+              <span>{o.items.map((i) => `${i.quantity} chai ${i.line ? LINE[i.line as keyof typeof LINE] : i.productName}`).join(", ")}</span>
+              <b className="ml-auto inline-flex items-center gap-1.5 text-lg"><Banknote className="size-5 text-green-700" aria-hidden />{o.total ? formatPrice(o.total) : "Chưa báo giá"}</b>
+              {(o.invoice || (o.total > 0 && o.status !== "CANCELLED")) && (
+                <form action={issueInvoice}>
+                  <input type="hidden" name="orderId" value={o.id} />
+                  <button type="submit" className={secondary}><ReceiptText className="size-4" aria-hidden />{o.invoice ? o.invoice.number : "Xuất hóa đơn"}</button>
+                </form>
+              )}
+            </div>
           </li>
         ))}
       </ul>

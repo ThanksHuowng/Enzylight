@@ -1,3 +1,5 @@
+import { Package, Plus } from "lucide-react";
+import { Badge, card, PageHeader, primary } from "@/components/admin/ui";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -8,14 +10,20 @@ export default async function Page() {
   const products = await prisma.product.findMany({ orderBy: [{ line: "asc" }, { number: "asc" }] });
   return (
     <>
-      <div className="mb-4 flex items-center justify-between"><h1 className="text-2xl font-bold">Sản phẩm ({products.length})</h1><Link href="/admin/san-pham/moi" className="rounded-full bg-green-800 px-5 py-2 font-bold text-white">Thêm mẫu chai</Link></div>
-      <ul className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white">
+      <PageHeader icon={Package} title="Sản phẩm" hint={`${products.length} mẫu chai, bấm vào để sửa`}>
+        <Link href="/admin/san-pham/moi" className={primary}><Plus className="size-5" aria-hidden />Thêm mẫu chai</Link>
+      </PageHeader>
+      <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
         {products.map((p) => (
-          <li key={p.id}>
-            <Link href={`/admin/san-pham/${p.id}`} className="flex items-center gap-4 p-3 hover:bg-green-50">
-              <img src={p.image} alt="" className="h-16 w-12 object-contain" />
-              <span className="flex-1">{p.nameVi}<small className="block text-gray-500">{p.line === "rua-chen" ? "Rửa chén" : "Rửa thực phẩm"}, mẫu {p.number}{!p.published && " · đang ẩn"}</small></span>
-              <b>{p.price === null ? "Chưa có giá" : formatPrice(p.price)}</b>
+          <li key={p.id} className="min-w-0">
+            <Link href={`/admin/san-pham/${p.id}`} className={`${card} flex h-full flex-col gap-2 p-3 hover:border-green-700`}>
+              <img src={p.image} alt="" className="aspect-[3/4] w-full rounded-xl bg-green-50 object-contain" />
+              <span className="flex flex-wrap gap-1.5">
+                <Badge tone={p.line === "rua-chen" ? "amber" : "green"}>{p.line === "rua-chen" ? "Rửa chén" : "Rửa thực phẩm"}</Badge>
+                {!p.published && <Badge tone="red">Đang ẩn</Badge>}
+              </span>
+              <span className="leading-snug font-semibold">{p.nameVi}</span>
+              <span className="mt-auto flex justify-between gap-2 text-sm text-gray-500"><span>Mẫu {p.number}</span><b className={p.price === null ? "font-normal" : "text-green-800"}>{p.price === null ? "Chưa có giá" : formatPrice(p.price)}</b></span>
             </Link>
           </li>
         ))}
