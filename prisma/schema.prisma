@@ -9,19 +9,21 @@ datasource db {
 
 // Một mẫu chai
 model Product {
-  id        Int      @id @default(autoincrement())
-  line      String   // "rua-chen" hoặc "rua-thuc-pham"
-  number    Int      // số mẫu trong dòng, dùng cho link #mau-N
-  nameVi    String
-  nameEn    String
-  altVi     String   @db.Text
-  altEn     String   @db.Text
-  image     String
-  keywords  String   @db.Text
-  dishes    String   // "dish", "veg", "meat", cách nhau bằng dấu phẩy
-  price     Int?     // đồng; để trống khi chưa có giá
-  published Boolean  @default(true)
-  updatedAt DateTime @updatedAt
+  id         Int             @id @default(autoincrement())
+  line       String // "rua-chen" hoặc "rua-thuc-pham"
+  number     Int // số mẫu trong dòng, dùng cho link #mau-N
+  nameVi     String
+  nameEn     String
+  altVi      String          @db.Text
+  altEn      String          @db.Text
+  image      String
+  keywords   String          @db.Text
+  dishes     String // "dish", "veg", "meat", cách nhau bằng dấu phẩy
+  price      Int? // đồng; để trống khi chưa có giá
+  published  Boolean         @default(true)
+  updatedAt  DateTime        @updatedAt
+  orderItems OrderItem[]
+  stock      StockMovement[]
 
   @@unique([line, number])
 }
@@ -40,10 +42,183 @@ model Article {
   image      String
   imageAltVi String   @db.Text
   imageAltEn String   @db.Text
-  links      Json     // các nút cuối bài
+  links      Json // các nút cuối bài
   position   Int      @default(0)
   published  Boolean  @default(true)
   updatedAt  DateTime @updatedAt
+}
+
+// ---------- Bán hàng ----------
+// Tiền tính bằng đồng, số nguyên.
+
+enum CustomerType {
+  RETAIL // mua lẻ
+  DEALER // đại lý
+}
+
+enum RequestStatus {
+  NEW
+  CONTACTED
+  APPROVED
+  REJECTED
+}
+
+enum OrderStatus {
+  NEW // mới đặt
+  CONFIRMED // đã xác nhận
+  SHIPPING // đang giao
+  COMPLETED // hoàn tất
+  CANCELLED // đã huỷ
+}
+
+enum OrderSource {
+  WEB // đặt trên website
+  COUNTER // bán trực tiếp
+}
+
+enum PaymentMethod {
+  CASH // tiền mặt tại quầy
+  COD // trả khi nhận hàng
+  BANK_TRANSFER // chuyển khoản, VietQR
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REFUNDED
+}
+
+enum InvoiceStatus {
+  ISSUED
+  CANCELLED
+}
+
+model Customer {
+  id             Int             @id @default(autoincrement())
+  name           String
+  phone          String          @unique // chỉ lưu chữ số, để một khách không bị tạo hai lần
+  email          String?
+  address        String?         @db.Text
+  province       String?
+  type           CustomerType    @default(RETAIL)
+  note           String?         @db.Text
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  orders         Order[]
+  dealerRequests DealerRequest[]
+}
+
+// Form "Đăng ký làm đại lý"
+model DealerRequest {
+  id           Int           @id @default(autoincrement())
+  customerId   Int
+  customer     Customer      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  businessType String // mô hình kinh doanh
+  note         String?       @db.Text
+  status       RequestStatus @default(NEW)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([customerId])
+  @@index([status, createdAt])
+}
+
+model Order {
+  id          Int             @id @default(autoincrement())
+  code        String          @unique // mã đơn cho khách, ví dụ DH-20261230-001
+  // đơn trên web bắt buộc có khách và địa chỉ; bán tại quầy thì được để trống
+  customerId  Int?
+  customer    Customer?       @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  status      OrderStatus     @default(NEW)
+  source      OrderSource     @default(WEB)
+  // thông tin giao hàng chụp tại lúc đặt, khách đổi địa chỉ sau này không làm đơn cũ đổi theo
+  shipName    String?
+  shipPhone   String?
+  shipAddress String?         @db.Text
+  note        String?         @db.Text
+  subtotal    Int
+  shippingFee Int             @default(0)
+  discount    Int             @default(0)
+  total       Int
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  items       OrderItem[]
+  payments    Payment[]
+  invoice     Invoice?
+  stock       StockMovement[]
+
+  @@index([customerId])
+  @@index([status, createdAt])
+  @@map("SalesOrder")
+}
+
+model OrderItem {
+  id          Int      @id @default(autoincrement())
+  orderId     Int
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   Int?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  // tên và giá chụp tại lúc đặt
+  productName String
+  line        String? // "rua-chen" hoặc "rua-thuc-pham", để thống kê theo loại
+  unitPrice   Int
+  quantity    Int
+  lineTotal   Int
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model Payment {
+  id        Int           @id @default(autoincrement())
+  orderId   Int
+  order     Order         @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  method    PaymentMethod
+  status    PaymentStatus @default(PENDING)
+  amount    Int
+  reference String? // nội dung hoặc mã giao dịch chuyển khoản
+  paidAt    DateTime?
+  createdAt DateTime      @default(now())
+
+  @@index([orderId])
+}
+
+enum StockReason {
+  IMPORT // nhập hàng, sản xuất xong
+  SALE // bán ra
+  RETURN // khách trả lại
+  ADJUST // kiểm kho, hư hỏng
+}
+
+// Sổ kho: mỗi lần nhập xuất là một dòng. Tồn kho của một mẫu chai = tổng cột quantity.
+model StockMovement {
+  id        Int         @id @default(autoincrement())
+  productId Int
+  product   Product     @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity  Int // dương là nhập, âm là xuất
+  reason    StockReason
+  orderId   Int?
+  order     Order?      @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  note      String?
+  createdAt DateTime    @default(now())
+
+  @@index([productId, createdAt])
+  @@index([orderId])
+}
+
+// Phiếu hóa đơn lưu nội bộ. Không thay cho hóa đơn điện tử hợp lệ theo quy định thuế.
+model Invoice {
+  id           Int           @id @default(autoincrement())
+  number       String        @unique
+  orderId      Int           @unique
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  status       InvoiceStatus @default(ISSUED)
+  buyerName    String
+  buyerTaxCode String?
+  buyerAddress String?       @db.Text
+  total        Int
+  issuedAt     DateTime      @default(now())
+  cancelledAt  DateTime?
 }
 
 // Bảng của Better Auth
