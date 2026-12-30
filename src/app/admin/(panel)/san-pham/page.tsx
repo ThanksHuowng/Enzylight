@@ -1,16 +1,19 @@
 import { Package, Plus } from "lucide-react";
+import { Pagination, readPage } from "@/components/admin/Pagination";
 import { Badge, card, PageHeader, primary } from "@/components/admin/ui";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatPrice } from "@/lib/products";
 
-export default async function Page() {
+export default async function Page({ searchParams }: PageProps<"/admin/san-pham">) {
   await requireAdmin();
-  const products = await prisma.product.findMany({ orderBy: [{ line: "asc" }, { number: "asc" }] });
+  const total = await prisma.product.count();
+  const { page, pages, size, skip } = readPage(await searchParams, total);
+  const products = await prisma.product.findMany({ orderBy: [{ line: "asc" }, { number: "asc" }], skip, take: size });
   return (
     <>
-      <PageHeader icon={Package} title="Sản phẩm" hint={`${products.length} mẫu chai, bấm vào để sửa`}>
+      <PageHeader icon={Package} title="Sản phẩm" hint={`${total} mẫu chai, bấm vào để sửa`}>
         <Link href="/admin/san-pham/moi" className={primary}><Plus className="size-5" aria-hidden />Thêm mẫu chai</Link>
       </PageHeader>
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
@@ -28,6 +31,7 @@ export default async function Page() {
           </li>
         ))}
       </ul>
+      <Pagination path="/admin/san-pham" page={page} pages={pages} size={size} total={total} unit="mẫu chai" />
     </>
   );
 }
