@@ -1,5 +1,5 @@
 import { Package } from "lucide-react";
-import { card, PageHeader } from "@/components/admin/ui";
+import { PageHeader } from "@/components/admin/ui";
 import { notFound } from "next/navigation";
 import { ProductForm } from "@/components/admin/ProductForm";
 import { requireAdmin } from "@/lib/auth";
@@ -13,7 +13,7 @@ export default async function Page({ params }: PageProps<"/admin/san-pham/[id]">
   return (
     <>
       <PageHeader icon={Package} title={product ? "Sửa mẫu chai" : "Thêm mẫu chai"} back="/admin/san-pham" />
-      <div className={`${card} p-5`}><ProductForm key={product?.id ?? "moi"} product={product} /></div>
+      <ProductForm key={product?.id ?? "moi"} product={product} />
     </>
   );
 }
