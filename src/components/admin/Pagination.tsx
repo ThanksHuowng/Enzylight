@@ -1,6 +1,7 @@
 /* Phân trang dùng ?trang= và ?hien= trên địa chỉ, nên tải lại hay gửi link vẫn giữ đúng trang */
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { filterUrl, type Filters } from "./filters";
 import { secondary } from "./ui";
 
 export const PAGE_SIZES = [6, 12, 18, 24];
@@ -14,8 +15,9 @@ export function readPage(params: { trang?: string | string[]; hien?: string | st
   return { page, pages, size, skip: (page - 1) * size };
 }
 
-export function Pagination({ path, page, pages, size, total, unit }: { path: string; page: number; pages: number; size: number; total: number; unit: string }) {
-  const href = (p: number, s = size) => `${path}?trang=${p}&hien=${s}`;
+export function Pagination({ path, page, pages, size, total, unit, filters = {} }: { path: string; page: number; pages: number; size: number; total: number; unit: string; filters?: Filters }) {
+  // giữ nguyên bộ lọc khi chuyển trang
+  const href = (p: number, s = size) => filterUrl(path, filters, { trang: String(p), hien: String(s) });
   const off = `${secondary} pointer-events-none opacity-40`;
   const on = "border-green-800! bg-green-800! text-white!";
 

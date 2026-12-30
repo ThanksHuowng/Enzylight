@@ -1,21 +1,49 @@
 import { Package, Plus } from "lucide-react";
 import { Pagination, readPage } from "@/components/admin/Pagination";
-import { Badge, card, PageHeader, primary } from "@/components/admin/ui";
+import { Chips, matches, readChoice, readText, SearchBox } from "@/components/admin/filters";
+import { Badge, card, Empty, PageHeader, primary } from "@/components/admin/ui";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatPrice } from "@/lib/products";
 
+const PATH = "/admin/san-pham";
+const LINE = { "rua-chen": "Rửa chén", "rua-thuc-pham": "Rửa thực phẩm" };
+const DISH = { dish: "Chén đĩa", veg: "Rau củ", meat: "Thịt cá" };
+const SHOWN = { hien: "Đang hiện", an: "Đang ẩn" };
+const PRICE = { co: "Đã có giá", chua: "Chưa có giá" };
+
 export default async function Page({ searchParams }: PageProps<"/admin/san-pham">) {
   await requireAdmin();
-  const total = await prisma.product.count();
-  const { page, pages, size, skip } = readPage(await searchParams, total);
-  const products = await prisma.product.findMany({ orderBy: [{ line: "asc" }, { number: "asc" }], skip, take: size });
+  const params = await searchParams;
+  const filters = { q: readText(params.q), dong: readChoice(params.dong, LINE), mon: readChoice(params.mon, DISH), hienthi: readChoice(params.hienthi, SHOWN), gia: readChoice(params.gia, PRICE) };
+  // chỉ có vài chục mẫu chai nên lọc ngay trên máy chủ sau khi đọc hết
+  const all = await prisma.product.findMany({ orderBy: [{ line: "asc" }, { number: "asc" }] });
+  const found = all.filter((p) =>
+    (!filters.dong || p.line === filters.dong) &&
+    (!filters.mon || p.dishes.split(",").includes(filters.mon)) &&
+    (!filters.hienthi || p.published === (filters.hienthi === "hien")) &&
+    (!filters.gia || (p.price !== null) === (filters.gia === "co")) &&
+    matches(`Nước ${LINE[p.line as keyof typeof LINE]} ${p.nameVi} ${p.nameEn} ${p.keywords} mẫu ${p.number}`, filters.q));
+  const total = found.length;
+  const { page, pages, size, skip } = readPage(params, total);
+  const products = found.slice(skip, skip + size);
+  const filtered = Object.values(filters).some(Boolean);
   return (
     <>
-      <PageHeader icon={Package} title="Sản phẩm" hint={`${total} mẫu chai, bấm vào để sửa`}>
+      <PageHeader icon={Package} title="Sản phẩm" hint={`${all.length} mẫu chai, bấm vào để sửa`}>
         <Link href="/admin/san-pham/moi" className={primary}><Plus className="size-5" aria-hidden />Thêm mẫu chai</Link>
       </PageHeader>
+      <div className={`${card} mb-4 grid gap-3 p-4`}>
+        <SearchBox path={PATH} filters={filters} label="Tìm theo tên, từ khoá hoặc mẫu" clear={filtered ? PATH : null} />
+        <div className="flex flex-wrap gap-x-8 gap-y-3">
+          <Chips title="Loại" name="dong" options={LINE} path={PATH} filters={filters} />
+          <Chips title="Rửa" name="mon" options={DISH} path={PATH} filters={filters} />
+          <Chips title="Hiển thị" name="hienthi" options={SHOWN} path={PATH} filters={filters} />
+          <Chips title="Giá" name="gia" options={PRICE} path={PATH} filters={filters} />
+        </div>
+      </div>
+      {products.length === 0 && <Empty icon={Package}>Không có mẫu nào khớp bộ lọc.</Empty>}
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
         {products.map((p) => (
           <li key={p.id} className="min-w-0">
@@ -31,7 +59,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/san-pham"
           </li>
         ))}
       </ul>
-      <Pagination path="/admin/san-pham" page={page} pages={pages} size={size} total={total} unit="mẫu chai" />
+      <Pagination path="/admin/san-pham" page={page} pages={pages} size={size} total={total} unit="mẫu chai" filters={filters} />
     </>
   );
 }
