@@ -1,10 +1,11 @@
-import { Banknote, CircleDollarSign, Droplets, MapPin, Phone, ReceiptText, ShoppingBag, Sprout, Users } from "lucide-react";
+import { Banknote, CircleDollarSign, ClipboardCheck, Droplets, MapPin, Phone, ReceiptText, ShoppingBag, Sprout, Users } from "lucide-react";
 import { StatusForm } from "@/components/admin/StatusForm";
-import { Badge, card, Empty, PageHeader, secondary, type Tone } from "@/components/admin/ui";
+import { Badge, card, Empty, PageHeader, primary, secondary, type Tone } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatPrice } from "@/lib/products";
 import { setOrderStatus } from "../../order-actions";
+import Link from "next/link";
 import { issueInvoice } from "../../sales-actions";
 import { daysAgo, ORDER_STATUS, when } from "../../status";
 
@@ -66,8 +67,11 @@ export default async function Page() {
             </div>
             {o.note && <p className="mt-1 text-gray-600">Lời nhắn: {o.note}</p>}
             <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-gray-100 pt-3">
-              <span>{o.items.map((i) => `${i.quantity} chai ${i.line ? LINE[i.line as keyof typeof LINE] : i.productName}`).join(", ")}</span>
+              <span>{o.items.map((i) => `${i.quantity} chai ${i.productId || !i.line ? i.productName : LINE[i.line as keyof typeof LINE]}`).join(", ")}</span>
               <b className="ml-auto inline-flex items-center gap-1.5 text-lg"><Banknote className="size-5 text-green-700" aria-hidden />{o.total ? formatPrice(o.total) : "Chưa báo giá"}</b>
+              {o.source === "WEB" && o.total === 0 && o.status !== "CANCELLED" && (
+                <Link href={`/admin/don-hang/${o.id}`} className={primary}><ClipboardCheck className="size-4" aria-hidden />Xử lý đơn</Link>
+              )}
               {(o.invoice || (o.total > 0 && o.status !== "CANCELLED")) && (
                 <form action={issueInvoice}>
                   <input type="hidden" name="orderId" value={o.id} />
