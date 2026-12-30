@@ -32,6 +32,13 @@ export default async function Page({ params }: PageProps<"/admin/hoa-don/[id]">)
             ))}
           </tbody>
         </table>
+        {(order.shippingFee > 0 || order.discount > 0) && (
+          <p className="mt-3 text-right">
+            Tiền hàng: {formatPrice(order.subtotal)}
+            {order.shippingFee > 0 && <><br />Phí giao: {formatPrice(order.shippingFee)}</>}
+            {order.discount > 0 && <><br />Giảm giá: −{formatPrice(order.discount)}</>}
+          </p>
+        )}
         <p className="mt-3 text-right text-lg font-bold">Tổng cộng: {formatPrice(invoice.total)}</p>
         <p className="mt-6 text-sm text-gray-600">Phiếu bán hàng nội bộ, không phải hóa đơn điện tử theo quy định thuế.</p>
       </article>
