@@ -1,6 +1,7 @@
 import type { Article } from "@/generated/prisma/client";
 import { saveArticle } from "@/app/admin/actions";
-import { Check, Field, Image } from "./fields";
+import { Check, Field } from "./fields";
+import { Image } from "./ImageField";
 import { SaveForm } from "./SaveForm";
 
 export function ArticleForm({ article: a }: { article?: Article }) {
