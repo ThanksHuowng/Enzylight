@@ -21,7 +21,7 @@ export default async function Page() {
     <>
       <h1 className="mb-4 text-2xl font-bold">Kho</h1>
       <SaveForm action={addStock} submitLabel="Ghi vào sổ kho" resetOnSuccess>
-        <label className="grid gap-1 font-semibold">Mẫu chai<select name="productId" className={box}>{products.map((p) => <option key={p.id} value={p.id}>{name(p)}</option>)}</select></label>
+        <label className="grid grid-cols-[minmax(0,1fr)] gap-1 font-semibold">Mẫu chai<select name="productId" className={box}>{products.map((p) => <option key={p.id} value={p.id}>{name(p)}</option>)}</select></label>
         <div className="grid gap-4 sm:grid-cols-3">
           <label className="grid gap-1 font-semibold">Loại<select name="reason" className={box}><option value="IMPORT">Nhập hàng</option><option value="RETURN">Khách trả lại</option><option value="ADJUST">Điều chỉnh (số âm là bớt)</option></select></label>
           <label className="grid gap-1 font-semibold">Số chai<input name="quantity" inputMode="numeric" required className={box} /></label>

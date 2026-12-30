@@ -13,7 +13,7 @@ export function SaveForm({ action, children, submitLabel = "Lưu", resetOnSucces
   return (
     <form
       ref={form}
-      className="grid max-w-3xl gap-4"
+      className="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-4"
       // gọi tay để React không xoá trắng form sau khi lưu, nhất là khi báo lỗi
       onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); startTransition(() => run(data)); }}
     >
