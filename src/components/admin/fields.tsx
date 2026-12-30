@@ -17,9 +17,9 @@ export function Check({ label, name, checked }: { label: string; name: string; c
 
 export function Image({ current }: { current?: string }) {
   return (
-    <div className="flex items-end gap-4">
+    <div className="flex min-w-0 flex-wrap items-end gap-4">
       {current && <img src={current} alt="Ảnh hiện tại" className="h-32 rounded-lg border border-gray-300 object-contain" />}
-      <label className="grid gap-1 font-semibold">{current ? "Đổi ảnh" : "Ảnh"} (JPG, PNG, WebP, dưới 4 MB)<input type="file" name="file" accept="image/jpeg,image/png,image/webp" className="font-normal" /></label>
+      <label className="grid w-full max-w-sm grid-cols-[minmax(0,1fr)] gap-1 font-semibold">{current ? "Đổi ảnh" : "Ảnh"} (JPG, PNG, WebP, dưới 4 MB)<input type="file" name="file" accept="image/jpeg,image/png,image/webp" className="w-full min-w-0 font-normal" /></label>
     </div>
   );
 }
