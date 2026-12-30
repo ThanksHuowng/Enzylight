@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { submitDealerRequest, submitOrder } from "@/app/actions/order";
 
 // giá trị giữ tiếng Việt để tin nhắn gửi xưởng luôn là tiếng Việt
 const RETAIL = "Mua lẻ", DEALER = "Làm đại lý";
@@ -14,10 +15,15 @@ const form = "mt-3.5 grid gap-2.5";
 const pair = "mt-2 grid grid-cols-2 items-end gap-3.5";
 const alert = "font-bold text-[#b3261e] empty:hidden";
 
-type ErrorKey = "errName" | "errPhone" | "errAddress" | "errEmail" | "errProvince";
+type ErrorKey = "errName" | "errPhone" | "errAddress" | "errEmail" | "errProvince" | "errQty";
+type Result = { message: string; saved: boolean; dealer: boolean; code?: string };
+
+// ô bẫy cho máy gửi rác, người thật không thấy
+const trapField = <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0" />;
 
 /* Hai form ở cùng một chỗ, chọn bằng l1 / l2 (cột chữ bên trái cũng bấm vào hai ô này).
-   Form chỉ soạn tin nhắn để khách tự gửi qua Zalo, chưa lưu đơn */
+   Gửi form thì lưu vào database; vẫn soạn sẵn tin nhắn để khách báo thêm qua Zalo,
+   và để còn đường liên hệ nếu lưu không được. */
 export function OrderForm() {
   const t = useTranslations("site");
   const ui = useTranslations("ui");
@@ -28,7 +34,8 @@ export function OrderForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [error, setError] = useState<ErrorKey | null>(null);
-  const [result, setResult] = useState<{ message: string } | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  const [pending, setPending] = useState(false);
   const [copy, setCopy] = useState<"copied" | "selected" | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const output = useRef<HTMLPreElement>(null);
@@ -60,7 +67,7 @@ export function OrderForm() {
     setResult(null);
   }
 
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const el = e.currentTarget;
     const data = new FormData(el);
@@ -73,7 +80,7 @@ export function OrderForm() {
       [sdt.replace(/\D/g, "").length < 9, "errPhone", "sdt"],
       ...(dealer
         ? [[!!email && !/^\S+@\S+\.\S+$/.test(email), "errEmail", "email"], [!tinh, "errProvince", "tinh"]] as [boolean, ErrorKey, string][]
-        : [[!diaChi, "errAddress", "dia-chi"]] as [boolean, ErrorKey, string][]),
+        : [[!diaChi, "errAddress", "dia-chi"], [!(+dish > 0 || +food > 0), "errQty", "so-chai"]] as [boolean, ErrorKey, string][]),
     ];
     const problem = checks.find(([wrong]) => wrong);
     setError(problem ? problem[1] : null);
@@ -87,7 +94,16 @@ export function OrderForm() {
     const lines = dealer
       ? ["Tôi muốn đăng ký làm đại lý.", email && `Email: ${email}`, `Tỉnh, thành phố: ${tinh}.`, `Mô hình kinh doanh: ${get("kieu")}.`, ghi && `Ghi chú: ${ghi}`]
       : ["Nhu cầu: Mua lẻ.", `Địa chỉ: ${diaChi}.`, (a || b) && `Số lượng: ${[a && `${a} chai rửa chén`, b && `${b} chai rửa thực phẩm`].filter(Boolean).join(", ")}.`, ghi];
-    setResult({ message: [`Chào Enzylight, tôi là ${ten}, số ${sdt}.`, ...lines].filter(Boolean).join("\n") });
+    const website = get("website");
+    setPending(true);
+    const sent = await (dealer
+      ? submitDealerRequest({ name: ten, phone: sdt, email, province: tinh, businessType: get("kieu"), note: ghi, website })
+      : submitOrder({ name: ten, phone: sdt, address: diaChi, dish: a, food: b, note: ghi, website })
+    ).catch(() => ({ ok: false as const }));
+    setPending(false);
+    const code = sent.ok ? sent.code : undefined;
+    const message = [`Chào Enzylight, tôi là ${ten}, số ${sdt}.`, code && `Mã đơn: ${code}.`, ...lines].filter(Boolean).join("\n");
+    setResult({ message, saved: sent.ok, dealer, code });
   }
 
   async function copyMessage() {
@@ -107,7 +123,7 @@ export function OrderForm() {
 
       <form className={form} id="form-le" noValidate hidden={dealer} onSubmit={submit}>
         <div className={pair}>
-          <div className="grid gap-2"><label className="font-semibold" htmlFor="sl1">{t("chai_rua_chen")}</label><input className={field} id="sl1" type="number" min="0" max="999" inputMode="numeric" value={dish} onChange={(e) => setDish(e.target.value)} /></div>
+          <div className="grid gap-2"><label className="font-semibold" htmlFor="sl1">{t("chai_rua_chen")}</label><input className={field} id="sl1" name="so-chai" type="number" min="0" max="999" inputMode="numeric" value={dish} onChange={(e) => setDish(e.target.value)} /></div>
           <div className="grid gap-2"><label className="font-semibold" htmlFor="sl2">{t("chai_rua_thuc_pham")}</label><input className={field} id="sl2" type="number" min="0" max="999" inputMode="numeric" value={food} onChange={(e) => setFood(e.target.value)} /></div>
         </div>
         <label className={label} htmlFor="ten">{t("ten_cua_ban")}</label>
@@ -119,8 +135,10 @@ export function OrderForm() {
         <p className="-mt-0.5 text-[15px]" id="goi-y">{t("noi_nhan_hang_neu_tu_toi")}</p>
         <label className={label} htmlFor="ghi">{t("loi_nhan_khong_bat_buoc")}</label>
         <textarea className={`${field} resize-y`} id="ghi" name="ghi" rows={3} />
+        {trapField}
         <p className={alert} role="alert">{!dealer && error && ui(error)}</p>
-        <button className="btn mt-3 justify-self-start" type="submit">{t("dat_hang")}</button>
+        <p className="text-[15px]">{ui("privacy")}</p>
+        <button className="btn mt-3 justify-self-start" type="submit" disabled={pending}>{t("dat_hang")}</button>
       </form>
 
       <form className={form} id="form-dl" noValidate hidden={!dealer} onSubmit={submit}>
@@ -143,12 +161,18 @@ export function OrderForm() {
         </div>
         <label className={label} htmlFor="dl-ghi">{t("ghi_chu_them")}</label>
         <textarea className={`${field} resize-y`} id="dl-ghi" name="ghi" rows={4} placeholder={t("ten_cua_hang_san_pham_ban")} />
+        {trapField}
         <p className={alert} role="alert">{dealer && error && ui(error)}</p>
-        <button className="btn mt-3 justify-self-start" type="submit">{t("dang_ky_lam_dai_ly")}</button>
+        <p className="text-[15px]">{ui("privacy")}</p>
+        <button className="btn mt-3 justify-self-start" type="submit" disabled={pending}>{t("dang_ky_lam_dai_ly")}</button>
       </form>
 
       <div className="mt-3 scroll-m-[100px] rounded-2xl bg-[#edf3ea] p-5" id="xong" ref={box} hidden={!result}>
-        <p className="text-chu"><b>{t("con_mot_buoc_nua_thong_tin")}</b> {t("chep_noi_dung_duoi_day_roi")}</p>
+        <p className="text-chu" role="status">
+          {result?.saved
+            ? <><b>{result.code ? ui("savedOrder", { code: result.code }) : ui("savedDealer")}</b> {ui("savedHint")}</>
+            : <><b>{ui("notSaved")}</b> {t("chep_noi_dung_duoi_day_roi")}</>}
+        </p>
         <pre className="mx-0 mt-3 mb-0 font-site text-[16px] leading-[1.55] [overflow-wrap:anywhere] whitespace-pre-wrap" ref={output}>{result?.message}</pre>
         <div className="nut">
           {/* chép xong thì link mở Zalo ở thẻ mới */}

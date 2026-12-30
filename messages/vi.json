@@ -447,6 +447,12 @@
     "dish5Text": "Ngâm năm phút để bóc lớp bám trên vỏ, rồi tráng nước sạch.",
     "dish6Name": "Cá, thịt sống",
     "dish6Amount": "Xoa đều",
-    "dish6Text": "Xoa đều rồi rửa lại bằng nước sạch để khử mùi tanh."
+    "dish6Text": "Xoa đều rồi rửa lại bằng nước sạch để khử mùi tanh.",
+    "errQty": "Bạn chọn ít nhất 1 chai nhé.",
+    "privacy": "Thông tin bạn nhập được Enzylight lưu lại để xử lý đơn và liên hệ với bạn.",
+    "savedOrder": "Đã nhận đơn {code}.",
+    "savedDealer": "Đã nhận đăng ký đại lý.",
+    "savedHint": "Enzylight sẽ liên hệ lại. Muốn được trả lời sớm, bạn gửi thêm nội dung dưới đây qua Zalo.",
+    "notSaved": "Chưa lưu được thông tin."
   }
 }

@@ -447,6 +447,12 @@
     "dish5Text": "Soak for five minutes to lift the film on the skin, then rinse with clean water.",
     "dish6Name": "Raw fish, meat",
     "dish6Amount": "Rub all over",
-    "dish6Text": "Rub all over, then rinse with clean water to remove the fishy smell."
+    "dish6Text": "Rub all over, then rinse with clean water to remove the fishy smell.",
+    "errQty": "Please choose at least 1 bottle.",
+    "privacy": "Enzylight stores the details you enter to process your order and contact you.",
+    "savedOrder": "Order {code} received.",
+    "savedDealer": "Dealer registration received.",
+    "savedHint": "Enzylight will contact you. For a quicker reply, also send the text below on Zalo.",
+    "notSaved": "Your details could not be saved."
   }
 }
