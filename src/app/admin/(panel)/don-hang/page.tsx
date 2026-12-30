@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatPrice } from "@/lib/products";
 import { setOrderStatus } from "../../order-actions";
+import { issueInvoice } from "../../sales-actions";
 import { daysAgo, ORDER_STATUS, when } from "../../status";
 
 const LINE = { "rua-chen": "rửa chén", "rua-thuc-pham": "rửa thực phẩm" } as const;
@@ -12,7 +13,7 @@ export default async function Page() {
   const since = daysAgo(30);
   const live = { createdAt: { gte: since }, status: { not: "CANCELLED" as const } };
   const [orders, count, lines, revenue, customers] = await Promise.all([
-    prisma.order.findMany({ include: { items: true }, orderBy: { createdAt: "desc" }, take: 100 }),
+    prisma.order.findMany({ include: { items: true, invoice: true }, orderBy: { createdAt: "desc" }, take: 100 }),
     prisma.order.count({ where: live }),
     prisma.orderItem.groupBy({ by: ["line"], where: { order: live }, _sum: { quantity: true } }),
     prisma.order.aggregate({ where: { createdAt: { gte: since }, status: "COMPLETED" }, _sum: { total: true } }),
@@ -47,6 +48,12 @@ export default async function Page() {
             <p className="mt-2">{o.shipName ?? "Khách lẻ tại quầy"}{o.shipPhone && <> · <a className="underline" href={`tel:${o.shipPhone}`}>{o.shipPhone}</a></>}{o.shipAddress && ` · ${o.shipAddress}`}</p>
             <p>{o.items.map((i) => `${i.quantity} chai ${i.line ? LINE[i.line as keyof typeof LINE] : i.productName}`).join(", ")} · <b>{o.total ? formatPrice(o.total) : "Chưa báo giá"}</b></p>
             {o.note && <p className="text-gray-600">Lời nhắn: {o.note}</p>}
+            {(o.invoice || (o.total > 0 && o.status !== "CANCELLED")) && (
+              <form action={issueInvoice} className="mt-2">
+                <input type="hidden" name="orderId" value={o.id} />
+                <button type="submit" className="font-semibold text-green-800 underline">{o.invoice ? `Xem hóa đơn ${o.invoice.number}` : "Xuất hóa đơn"}</button>
+              </form>
+            )}
           </li>
         ))}
       </ul>
