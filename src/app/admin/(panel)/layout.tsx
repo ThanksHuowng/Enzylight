@@ -7,6 +7,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <>
       <nav className="flex gap-6 bg-green-900 px-6 py-4 font-bold text-white">
+        <Link href="/admin/don-hang">Đơn hàng</Link>
+        <Link href="/admin/dai-ly">Đại lý</Link>
         <Link href="/admin/san-pham">Sản phẩm</Link>
         <Link href="/admin/bai-viet">Bài viết</Link>
         <a href="/" target="_blank">Xem website</a>
