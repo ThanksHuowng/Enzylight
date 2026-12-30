@@ -1,10 +1,11 @@
+import { ClipboardList, History, PackagePlus, Warehouse } from "lucide-react";
+import { Badge, card, input, label, PageHeader, Table, td, type Tone } from "@/components/admin/ui";
 import { SaveForm } from "@/components/admin/SaveForm";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { addStock } from "../../sales-actions";
 import { when } from "../../status";
 
-const box = "rounded-lg border border-gray-400 bg-white px-3 py-2 font-normal";
 const REASON = { IMPORT: "Nhập hàng", SALE: "Bán", RETURN: "Trả lại", ADJUST: "Điều chỉnh" } as const;
 
 export default async function Page() {
@@ -17,37 +18,51 @@ export default async function Page() {
   const stock = new Map(sums.map((s) => [s.productId, s._sum.quantity ?? 0]));
   const name = (p: (typeof products)[number]) => `${p.line === "rua-chen" ? "Rửa chén" : "Rửa thực phẩm"} mẫu ${p.number}: ${p.nameVi}`;
 
+  const tone: Record<keyof typeof REASON, Tone> = { IMPORT: "green", SALE: "blue", RETURN: "amber", ADJUST: "gray" };
+  const title = "mt-8 mb-3 flex items-center gap-2 text-lg font-bold";
+
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Kho</h1>
-      <SaveForm action={addStock} submitLabel="Ghi vào sổ kho" resetOnSuccess>
-        <label className="grid grid-cols-[minmax(0,1fr)] gap-1 font-semibold">Mẫu chai<select name="productId" className={box}>{products.map((p) => <option key={p.id} value={p.id}>{name(p)}</option>)}</select></label>
-        <div className="grid gap-4 sm:grid-cols-3">
-          <label className="grid gap-1 font-semibold">Loại<select name="reason" className={box}><option value="IMPORT">Nhập hàng</option><option value="RETURN">Khách trả lại</option><option value="ADJUST">Điều chỉnh (số âm là bớt)</option></select></label>
-          <label className="grid gap-1 font-semibold">Số chai<input name="quantity" inputMode="numeric" required className={box} /></label>
-          <label className="grid gap-1 font-semibold">Ghi chú<input name="note" className={box} /></label>
-        </div>
-      </SaveForm>
+      <PageHeader icon={Warehouse} title="Kho" hint="Ghi nhập xuất và xem tồn từng mẫu chai" />
+      <section className={`${card} p-5`}>
+        <h2 className="mb-4 flex items-center gap-2 text-lg font-bold"><PackagePlus className="size-5 text-green-700" aria-hidden />Ghi sổ kho</h2>
+        <SaveForm action={addStock} submitLabel="Ghi vào sổ kho" resetOnSuccess>
+          <label className={label}>Mẫu chai<select name="productId" className={input}>{products.map((p) => <option key={p.id} value={p.id}>{name(p)}</option>)}</select></label>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <label className={label}>Loại<select name="reason" className={input}><option value="IMPORT">Nhập hàng</option><option value="RETURN">Khách trả lại</option><option value="ADJUST">Điều chỉnh (số âm là bớt)</option></select></label>
+            <label className={label}>Số chai<input name="quantity" inputMode="numeric" required className={input} /></label>
+            <label className={label}>Ghi chú<input name="note" className={input} /></label>
+          </div>
+        </SaveForm>
+      </section>
 
-      <h2 className="mt-8 mb-2 text-xl font-bold">Tồn hiện tại</h2>
-      <ul className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white">
+      <h2 className={title}><ClipboardList className="size-5 text-green-700" aria-hidden />Tồn hiện tại</h2>
+      <Table head={[["Mẫu chai"], ["Tồn", true]]}>
         {products.map((p) => {
           const n = stock.get(p.id) ?? 0;
-          return <li key={p.id} className="flex justify-between gap-4 px-4 py-2"><span>{name(p)}</span><b className={n < 0 ? "text-red-700" : ""}>{n}</b></li>;
+          return (
+            <tr key={p.id}>
+              <td className={td}><span className="flex items-center gap-3"><img src={p.image} alt="" className="h-12 w-9 shrink-0 object-contain" />{name(p)}</span></td>
+              <td className={`${td} text-right`}><Badge tone={n < 0 ? "red" : n === 0 ? "gray" : "green"}>{n} chai</Badge></td>
+            </tr>
+          );
         })}
-      </ul>
+      </Table>
       <p className="mt-2 text-sm text-gray-500">Số âm nghĩa là đã bán nhiều hơn số đã nhập vào sổ.</p>
 
-      <h2 className="mt-8 mb-2 text-xl font-bold">30 lần gần nhất</h2>
-      <ul className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white">
+      <h2 className={title}><History className="size-5 text-green-700" aria-hidden />30 lần gần nhất</h2>
+      <Table head={[["Lúc"], ["Loại"], ["Mẫu chai"], ["Ghi chú"], ["Số chai", true]]}>
         {history.map((m) => (
-          <li key={m.id} className="flex flex-wrap justify-between gap-2 px-4 py-2">
-            <span>{when(m.createdAt)} · {REASON[m.reason]} · {name(m.product)}{m.order && ` · ${m.order.code}`}{m.note && ` · ${m.note}`}</span>
-            <b>{m.quantity > 0 ? `+${m.quantity}` : m.quantity}</b>
-          </li>
+          <tr key={m.id}>
+            <td className={`${td} whitespace-nowrap text-gray-500`}>{when(m.createdAt)}</td>
+            <td className={td}><Badge tone={tone[m.reason]}>{REASON[m.reason]}</Badge></td>
+            <td className={`${td} min-w-56`}>{name(m.product)}</td>
+            <td className={`${td} text-gray-600`}>{[m.order?.code, m.note].filter(Boolean).join(" · ") || "—"}</td>
+            <td className={`${td} text-right font-bold`}>{m.quantity > 0 ? `+${m.quantity}` : m.quantity}</td>
+          </tr>
         ))}
-        {history.length === 0 && <li className="px-4 py-2">Chưa có lần nhập xuất nào.</li>}
-      </ul>
+        {history.length === 0 && <tr><td className={td} colSpan={5}>Chưa có lần nhập xuất nào.</td></tr>}
+      </Table>
     </>
   );
 }

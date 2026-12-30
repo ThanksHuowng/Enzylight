@@ -7,7 +7,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <>
       <Sidebar email={session.user.email} />
       <div className="lg:pl-60 print:pl-0">
-        <main className="mx-auto max-w-5xl p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="w-full p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
     </>
   );
