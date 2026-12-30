@@ -32,7 +32,7 @@ export function HeroSwitch() {
             </p>
             <div className="nut">
               <Link className="btn" href="/lien-he" data-chon="sl1">
-                {t("dat_chai_rua_chen")}
+                {t("dat_hang")}
               </Link>
               <a className="chu-link" href="#thu-lau">
                 {t("thu_lau_mot_chiec_dia")}
@@ -50,7 +50,7 @@ export function HeroSwitch() {
             </p>
             <div className="nut">
               <Link className="btn" href="/lien-he" data-chon="sl2">
-                {t("dat_chai_rua_thuc_pham")}
+                {t("dat_hang")}
               </Link>
               <Link className="chu-link" href="/cach-dung">
                 {t("xem_cach_ngam_rua")}

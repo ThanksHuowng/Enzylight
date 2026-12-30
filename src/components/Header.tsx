@@ -45,7 +45,7 @@ export function Header() {
         <span className="max-[941px]:hidden">{t("cong_nghe_sach_vi_suc_khoe")}</span>
         <a className="whitespace-nowrap no-underline" href="tel:0919506676">{t("hotline_0919_506_676")}</a>
       </div>
-      <header className="sticky top-0 z-40 flex min-h-20 flex-wrap items-center gap-x-8 gap-y-0 bg-white px-(--le) max-[941px]:gap-x-3 max-[701px]:gap-x-2 max-[361px]:gap-x-1.5">
+      <header className="sticky top-0 z-40 flex min-h-20 flex-wrap items-center gap-x-8 gap-y-0 bg-white px-(--le) max-[941px]:gap-x-3 max-[701px]:gap-x-2 max-[361px]:gap-x-1.5 shadow-[0_4px_16px_rgba(11,58,34,.1)]">
         <Link href="/"><img className="h-[68px] w-[86px] object-contain max-[701px]:w-[76px] max-[361px]:w-[60px]" src="/img/logo.png" alt={t("enzylight_ve_trang_chu")} width={102} height={80} /></Link>
         <nav id="menu" aria-label={t("menu_chinh")} className={`ml-auto flex gap-8 max-[941px]:order-3 max-[941px]:m-0 max-[941px]:flex-[1_0_100%] max-[941px]:flex-col max-[941px]:gap-0 max-[941px]:pb-3 ${menu ? "" : "max-[941px]:hidden"}`}>
           <Link className={navLink} href="/gioi-thieu" aria-current={current("/gioi-thieu")} onClick={close}>{t("gioi_thieu")}</Link>

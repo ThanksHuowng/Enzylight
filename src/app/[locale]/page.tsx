@@ -46,7 +46,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
       <DishWipe />
       <ProductGrid products={products} />
         <section className="grid grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] items-center gap-[7vw] px-(--le) py-[clamp(72px,10vw,150px)] max-[701px]:grid-cols-[minmax(0,1fr)] max-[701px]:gap-10">
-          <img className="aspect-[1/1.14] h-auto w-full rounded-tr-[clamp(60px,9vw,140px)] object-cover object-[50%_0]" src="/img/rua-chen-4.webp" alt={t("chai_nanozyme_nhan_giay_nau_tren")} width={896} height={1200} loading="lazy" />
+          <img className="aspect-[3/4] h-auto w-full rounded-[10px_10px_10px_clamp(60px,9vw,140px)] object-cover object-[50%_0]" src="/img/rua-chen-4.webp" alt={t("chai_nanozyme_nhan_giay_nau_tren")} width={896} height={1200} loading="lazy" />
           <div>
             <h2 className="mb-9">{t("ba_dieu_ban_thay_ngay_tu")}</h2>
             <ul>
