@@ -456,6 +456,19 @@
     "savedOrder": "Đã nhận đơn {code}.",
     "savedDealer": "Đã nhận đăng ký đại lý.",
     "savedHint": "Enzylight sẽ liên hệ lại. Muốn được trả lời sớm, bạn gửi thêm nội dung dưới đây qua Zalo.",
-    "notSaved": "Chưa lưu được thông tin."
+    "notSaved": "Chưa lưu được thông tin.",
+    "showEyebrow": "Enzylight • Minh bạch chất lượng",
+    "showTitle": "Sản phẩm đạt chuẩn",
+    "videoPlay": "Xem video giới thiệu",
+    "videoSoon": "Video giới thiệu đang được cập nhật",
+    "certTitle": "Bộ sưu tập giấy chứng nhận & kiểm nghiệm",
+    "certText": "Giấy tờ chính thức đang được cập nhật.",
+    "certMore": "Xem chi tiết",
+    "certPending": "Chờ cập nhật giấy chứng nhận",
+    "certZoom": "Nhấn để xem phóng to",
+    "certClose": "Đóng",
+    "cert1": "Kiểm nghiệm an toàn",
+    "cert2": "Tiêu chuẩn Enzyme",
+    "cert3": "Công bố chất lượng"
   }
 }

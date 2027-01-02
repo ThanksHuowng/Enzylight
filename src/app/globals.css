@@ -15,7 +15,11 @@
   --color-phu: var(--phu);
   --color-ke: var(--ke);
   --color-cam: var(--cam);
-  --font-site: var(--font-roboto), system-ui, sans-serif;
+  --color-vang: var(--vang);
+  --color-vang-sang: var(--vang-sang);
+  --color-nen: var(--nen);
+  --font-serif: var(--font-tieu-de), Georgia, serif;
+  --font-site: var(--font-chu), system-ui, sans-serif;
 }
 
 /* nút Zalo: nền vẽ bằng SVG và hai vòng sóng, để ở CSS cho gọn */

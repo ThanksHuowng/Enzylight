@@ -8,7 +8,7 @@
 .md-anh .cu{opacity:1}
 .md-anh img+img{object-position:50% 5%}
 .md-chon{display:flex;flex-wrap:wrap;gap:0 28px}
-.md-chon button{min-height:48px;padding:0;border:0;background:none;color:#66756b;font:500 18px var(--font-roboto),system-ui,sans-serif;cursor:pointer}
+.md-chon button{min-height:48px;padding:0;border:0;background:none;color:#66756b;font:500 18px var(--font-chu),system-ui,sans-serif;cursor:pointer}
 .md-chon button:hover,.md-chon [aria-pressed=true]{color:var(--la)}
 .md-chon [aria-pressed=true]{font-weight:700}
 /* nhịp 6 giây để tự đổi, không hiện gì trên màn hình */

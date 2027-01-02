@@ -7,7 +7,7 @@ import { routing } from "@/i18n/routing";
 
 // mốc 941px: từ đó trở xuống menu gập lại
 const navLink = "flex min-h-11 items-center text-[16px] font-semibold no-underline hover:text-la aria-[current]:text-la max-[941px]:min-h-[50px] max-[941px]:border-0 max-[941px]:border-t max-[941px]:border-solid max-[941px]:border-ke";
-const subLink = "flex min-h-[46px] items-center whitespace-nowrap rounded-[9px] px-3.5 text-[16px] font-semibold no-underline hover:bg-[#edf3ea] hover:text-[#1f6f33] focus-visible:bg-[#edf3ea] focus-visible:text-[#1f6f33] max-[941px]:min-h-[50px]";
+const subLink = "flex min-h-[46px] items-center whitespace-nowrap rounded-[9px] px-3.5 text-[16px] font-semibold no-underline hover:bg-[#f3efe2] hover:text-[#1f6f33] focus-visible:bg-[#f3efe2] focus-visible:text-[#1f6f33] max-[941px]:min-h-[50px]";
 const round = "rounded-full border-0 font-site cursor-pointer";
 
 const NAV = [
@@ -45,7 +45,7 @@ export function Header() {
         <span className="max-[941px]:hidden">{t("cong_nghe_sach_vi_suc_khoe")}</span>
         <a className="whitespace-nowrap no-underline" href="tel:0919506676">{t("hotline_0919_506_676")}</a>
       </div>
-      <header className="sticky top-0 z-40 flex min-h-20 flex-wrap items-center gap-x-8 gap-y-0 bg-white px-(--le) max-[941px]:gap-x-3 max-[701px]:gap-x-2 max-[361px]:gap-x-1.5 shadow-[0_4px_16px_rgba(11,58,34,.1)]">
+      <header className="sticky top-0 z-40 flex min-h-20 flex-wrap items-center gap-x-8 gap-y-0 border-0 border-b border-solid border-ke bg-nen/90 px-(--le) backdrop-blur-md max-[941px]:gap-x-3 max-[701px]:gap-x-2 max-[361px]:gap-x-1.5 shadow-[0_4px_16px_rgba(11,58,34,.1)]">
         <Link href="/"><img className="h-[68px] w-[86px] object-contain max-[701px]:w-[76px] max-[361px]:w-[60px]" src="/img/logo.png" alt={t("enzylight_ve_trang_chu")} width={102} height={80} /></Link>
         <nav id="menu" aria-label={t("menu_chinh")} className={`ml-auto flex gap-8 max-[941px]:order-3 max-[941px]:m-0 max-[941px]:flex-[1_0_100%] max-[941px]:flex-col max-[941px]:gap-0 max-[941px]:pb-3 ${menu ? "" : "max-[941px]:hidden"}`}>
           <Link className={navLink} href="/gioi-thieu" aria-current={current("/gioi-thieu")} onClick={close}>{t("gioi_thieu")}</Link>
@@ -64,13 +64,13 @@ export function Header() {
             <Link key={n.href} className={navLink} href={n.href} aria-current={current(n.href)} onClick={close}>{t(n.key)}</Link>
           ))}
         </nav>
-        <div className="flex shrink-0 rounded-full bg-[#edf3ea] p-[3px] max-[941px]:ml-auto" role="group" aria-label="Ngôn ngữ / Language">
+        <div className="flex shrink-0 rounded-full bg-[#f3efe2] p-[3px] max-[941px]:ml-auto" role="group" aria-label="Ngôn ngữ / Language">
           {routing.locales.map((l) => (
             <button key={l} className={`${round} min-h-10 min-w-[42px] bg-transparent px-2.5 py-0 text-[14px] leading-[normal] font-bold text-dam aria-pressed:bg-white aria-pressed:shadow-[0_1px_5px_rgba(18,58,34,.22)] max-[701px]:min-w-[34px] max-[701px]:px-1.5`} type="button" lang={l} aria-label={l === "vi" ? "Tiếng Việt" : "English"} aria-pressed={l === locale} onClick={() => router.replace(pathname, { locale: l })}>{l.toUpperCase()}</button>
           ))}
         </div>
         <Link className="btn -ml-4 min-h-[46px] px-6 max-[941px]:ml-0 max-[701px]:px-4 max-[361px]:px-2.5 max-[361px]:text-[15px]" href="/lien-he">{t("dat_hang")}</Link>
-        <button className={`${round} hidden h-[46px] w-[46px] place-items-center bg-[#edf3ea] p-0 text-dam max-[941px]:grid`} type="button" aria-label={t("mo_menu")} aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}><svg className="net w-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+        <button className={`${round} hidden h-[46px] w-[46px] place-items-center bg-[#f3efe2] p-0 text-dam max-[941px]:grid`} type="button" aria-label={t("mo_menu")} aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}><svg className="net w-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
       </header>
     </>
   );

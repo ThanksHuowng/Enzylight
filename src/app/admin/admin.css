@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+/* cùng bảng màu và kiểu chữ với website */
+@theme inline {
+  --color-green-50: #f5f2e8;
+  --color-green-100: #ebe5cf;
+  --color-green-300: #d9b95b;
+  --color-green-700: #2f6b4c;
+  --color-green-800: #1f5139;
+  --color-green-900: #123528;
+  --font-sans: var(--font-chu), system-ui, sans-serif;
+}
+h1 { font-family: var(--font-tieu-de), Georgia, serif; }

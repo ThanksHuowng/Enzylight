@@ -23,7 +23,7 @@ export function UsageLookup() {
           <FilterButton key={d.image} aria-pressed={i === j} onClick={() => setI(j)}>{ui(`dish${j}Name`)}</FilterButton>
         ))}
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] overflow-hidden bg-[#edf3ea] rounded-[10px_10px_10px_clamp(60px,9vw,140px)] max-[621px]:grid-cols-[minmax(0,1fr)]" aria-live="polite">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] overflow-hidden bg-[#f3efe2] rounded-[10px_10px_10px_clamp(60px,9vw,140px)] max-[621px]:grid-cols-[minmax(0,1fr)]" aria-live="polite">
         <img className="h-[clamp(380px,40vw,540px)] w-full object-cover object-[50%_40%] max-[621px]:h-[340px]" src={`/img/${dish.image}.webp`} alt={ui("bottleAlt", { line })} width={896} height={1200} />
         <div className="grid content-center justify-items-start gap-3.5 p-[clamp(28px,5vw,80px)]">
           <p className="max-w-none text-[clamp(54px,8vw,116px)] leading-[1.05] font-bold tracking-[-.03em] text-la">{ui(`dish${i}Amount`)}</p>

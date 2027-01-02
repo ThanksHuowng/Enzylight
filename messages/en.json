@@ -456,6 +456,19 @@
     "savedOrder": "Order {code} received.",
     "savedDealer": "Dealer registration received.",
     "savedHint": "Enzylight will contact you. For a quicker reply, also send the text below on Zalo.",
-    "notSaved": "Your details could not be saved."
+    "notSaved": "Your details could not be saved.",
+    "showEyebrow": "Enzylight • Transparent quality",
+    "showTitle": "Certified quality",
+    "videoPlay": "Watch our video",
+    "videoSoon": "Our video is coming soon",
+    "certTitle": "Certificates & test reports",
+    "certText": "Official documents are being added.",
+    "certMore": "Learn more",
+    "certPending": "Certificate coming soon",
+    "certZoom": "Click to enlarge",
+    "certClose": "Close",
+    "cert1": "Safety testing",
+    "cert2": "Enzyme standard",
+    "cert3": "Quality declaration"
   }
 }

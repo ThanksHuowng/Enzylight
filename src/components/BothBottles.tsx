@@ -29,7 +29,7 @@ export function BothBottles({ title, text, primaryLabel, secondLabel, secondHref
   }, []);
 
   return (
-    <section className="ruoc grid grid-cols-2 items-center gap-x-[5vw] gap-y-0 overflow-hidden bg-[#e3eedf] py-0 pr-0 pl-(--le) max-[701px]:grid-cols-[minmax(0,1fr)] max-[701px]:px-(--le)" ref={ref}>
+    <section className="ruoc grid grid-cols-2 items-center gap-x-[5vw] gap-y-0 overflow-hidden bg-[#f1ecdd] py-0 pr-0 pl-(--le) max-[701px]:grid-cols-[minmax(0,1fr)] max-[701px]:px-(--le)" ref={ref}>
       <div className="grid justify-items-start gap-[22px] py-[clamp(48px,6vw,88px)] max-[701px]:pb-3">
         <h2>{title}</h2>
         <p className="text-chu">{text}</p>

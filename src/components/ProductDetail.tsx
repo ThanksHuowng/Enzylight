@@ -9,7 +9,7 @@ import { formatPrice, Product } from "@/lib/products";
 const round = "absolute top-1/2 -mt-[26px] grid h-[52px] w-[52px] cursor-pointer place-items-center rounded-full border-0 bg-white p-0 text-la shadow-[0_4px_18px_rgba(18,58,34,.2)] hover:bg-la hover:text-white";
 const arrow = "w-6 fill-none stroke-current stroke-[2.5] [stroke-linecap:round] [stroke-linejoin:round]";
 const frame = "rounded-[10px_10px_10px_clamp(60px,9vw,140px)]";
-const step = "h-[52px] w-12 cursor-pointer rounded-full border-0 bg-transparent p-0 font-site text-[26px] leading-none font-medium text-la hover:bg-[#edf3ea] disabled:cursor-default disabled:bg-transparent disabled:text-[#a9b8ac]";
+const step = "h-[52px] w-12 cursor-pointer rounded-full border-0 bg-transparent p-0 font-site text-[26px] leading-none font-medium text-la hover:bg-[#f3efe2] disabled:cursor-default disabled:bg-transparent disabled:text-[#a9b8ac]";
 
 type Props = { bottles: Product[]; order: string; initial: number; heading: string; intro: string; bullets: string[]; specs: string[][] };
 
