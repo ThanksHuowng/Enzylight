@@ -1,11 +1,13 @@
 /* Trang chủ: ảnh sản phẩm thật làm chủ đạo, nền trắng, xanh lá của logo */
 @layer base{
-:root{--dam:#24663f;--la:#1f6f33;--chu:#17261c;--phu:#4f5f54;--ke:#dde3dc;--cam:#f58a1f;--le:max(5vw,20px);color-scheme:light}
+:root{--dam:#123528;--la:#1f5139;--vang:#a8831f;--vang-sang:#d9b95b;--nen:#fdfcf8;--chu:#0f2419;--phu:#5b6b60;--ke:#e9e4d4;--cam:#f58a1f;--le:max(5vw,20px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:#fff;color:var(--chu);font:17px/1.6 var(--font-roboto),system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;font-family:var(--font-roboto),system-ui,sans-serif;font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
-h1{font-size:clamp(38px,5vw,70px);line-height:1.14}
+body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.6 var(--font-chu),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--font-tieu-de),Georgia,serif;font-weight:600;line-height:1.22;letter-spacing:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,64px);line-height:1.18}
+/* dòng chữ vàng phía trên tiêu đề trang */
+h1::before{content:"ENZYLIGHT";display:block;margin-bottom:14px;font:700 13px var(--font-chu),system-ui,sans-serif;letter-spacing:.24em;color:var(--vang)}
 h2{font-size:clamp(29px,3.2vw,44px)}
 h3{font-size:clamp(23px,2vw,28px)}
 p{margin:0;color:var(--phu);max-width:34em}
@@ -17,9 +19,10 @@ ul{list-style:none;margin:0;padding:0}
 }
 @layer components{
 .net{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--la);color:#fff;font:700 16px var(--font-roboto),system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--la);color:#fff;font:700 16px var(--font-chu),system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s}
 .btn:hover{background:var(--dam)}
-.btn.sang{background:#fff;color:var(--dam)}.btn.sang:hover{background:#dcebd6}
+.btn{box-shadow:0 8px 22px rgba(18,53,40,.16)}
+.btn.sang{background:var(--nen);color:var(--dam)}.btn.sang:hover{background:#ece5cf}
 .chu-link{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:var(--la);text-underline-offset:6px;text-decoration-thickness:2px}
 .chu-link:hover{color:var(--dam)}
 .nut{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
@@ -27,6 +30,6 @@ ul{list-style:none;margin:0;padding:0}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:50;background:#fff;padding:12px}
 
 /* Ảnh chai đã tách nền: nền xanh nhạt và bóng đổ dưới đáy chai */
-img.tach{object-fit:contain;object-position:50% 50%;background:radial-gradient(ellipse 24% 2.2% at 50% 93.4%,rgba(18,58,34,.42),transparent),linear-gradient(#edf4ea,#dce9d8)}
+img.tach{object-fit:contain;object-position:50% 50%;background:radial-gradient(ellipse 24% 2.2% at 50% 93.4%,rgba(18,58,34,.42),transparent),linear-gradient(#f7f4ea,#ebe5d2)}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

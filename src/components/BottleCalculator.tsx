@@ -11,7 +11,7 @@ export function BottleCalculator() {
   const weeks = 24 / n;
 
   return (
-    <section className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center gap-x-[7vw] gap-y-10 bg-[#edf3ea] max-[821px]:grid-cols-[minmax(0,1fr)]" id="tinh">
+    <section className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center gap-x-[7vw] gap-y-10 bg-[#f3efe2] max-[821px]:grid-cols-[minmax(0,1fr)]" id="tinh">
       <div className="grid gap-[18px]">
         <h2>{t("mot_chai_dung_duoc_bao_lau")}</h2>
         <label className="text-[19px] font-semibold" htmlFor="nguoi">{t("nha_ban_co_may_nguoi")}</label>

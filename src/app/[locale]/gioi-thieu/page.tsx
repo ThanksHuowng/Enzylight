@@ -32,7 +32,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
           </p>
           <picture className="mt-[clamp(8px,1.4vw,20px)] w-full">
             <source media="(max-width:700px)" srcSet="/img/hang-chai-nho.webp" width={900} height={760} />
-            <img className="h-auto w-full rounded-[10px_10px_clamp(60px,9vw,140px)_10px] bg-[linear-gradient(#edf4ea,#dce9d8)]" src="/img/hang-chai.webp" alt={t("cac_mau_chai_nanozyme_dung_thanh")} width={2000} height={800} />
+            <img className="h-auto w-full rounded-[10px_10px_clamp(60px,9vw,140px)_10px] bg-[linear-gradient(#f7f4ea,#ebe5d2)]" src="/img/hang-chai.webp" alt={t("cac_mau_chai_nanozyme_dung_thanh")} width={2000} height={800} />
           </picture>
         </section>
         <section id="nguon-goc" className="grid gap-[clamp(24px,2.6vw,36px)] pt-0">

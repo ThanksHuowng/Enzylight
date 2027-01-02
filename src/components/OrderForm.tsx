@@ -8,7 +8,7 @@ import { submitDealerRequest, submitOrder } from "@/app/actions/order";
 const RETAIL = "Mua lẻ", DEALER = "Làm đại lý";
 const SHOPS = [["Cửa hàng thực phẩm sạch", "cua_hang_thuc_pham_sach"], ["Bếp ăn tập thể", "bep_an_tap_the"], ["Tạp hóa, siêu thị nhỏ", "tap_hoa_sieu_thi_nho"], ["Bán hàng online", "ban_hang_online"], ["Mô hình khác", "mo_hinh_khac"]] as const;
 
-const field = "min-h-[52px] w-full rounded-2xl border border-solid border-[#b3c3b3] bg-white px-4 py-3 font-site text-[17px] leading-[normal] text-chu placeholder:text-[#66756b] focus:border-la focus:outline-3 focus:outline-solid focus:outline-[#cfe0cf]";
+const field = "min-h-[52px] w-full rounded-2xl border border-solid border-[#b3c3b3] bg-white px-4 py-3 font-site text-[17px] leading-[normal] text-chu placeholder:text-[#66756b] focus:border-la focus:outline-3 focus:outline-solid focus:outline-[#e7dfc2]";
 const label = "mt-2 font-semibold";
 const chip = "flex min-h-[46px] items-center rounded-full border-2 border-solid border-la bg-white px-5 text-[16px] font-bold text-la peer-checked:bg-la peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cam peer-focus-visible:outline-solid";
 const form = "mt-3.5 grid gap-2.5";
@@ -114,7 +114,7 @@ export function OrderForm() {
   const star = <span className="text-[#c62828]" aria-hidden="true">*</span>;
 
   return (
-    <div id="don" className="rounded-[28px] border border-solid border-[#d5dfd2] bg-white p-[clamp(24px,3.4vw,48px)] shadow-[0_14px_40px_rgba(18,58,34,.08)]">
+    <div id="don" className="rounded-[28px] border border-solid border-[#e9e2cc] bg-white p-[clamp(24px,3.4vw,48px)] shadow-[0_14px_40px_rgba(18,58,34,.08)]">
       <fieldset className="m-0 flex flex-wrap gap-2.5 border-0 p-0">
         <legend className="mb-2.5 p-0 font-semibold">{t("ban_can_gi")}</legend>
         <label className="relative"><input className="peer absolute inset-0 cursor-pointer opacity-0" type="radio" name="loai" id="l1" value={RETAIL} checked={!dealer} onChange={() => choose(RETAIL)} /><span className={chip}>{t("mua_le")}</span></label>
@@ -167,7 +167,7 @@ export function OrderForm() {
         <button className="btn mt-3 justify-self-start" type="submit" disabled={pending}>{t("dang_ky_lam_dai_ly")}</button>
       </form>
 
-      <div className="mt-3 scroll-m-[100px] rounded-2xl bg-[#edf3ea] p-5" id="xong" ref={box} hidden={!result}>
+      <div className="mt-3 scroll-m-[100px] rounded-2xl bg-[#f3efe2] p-5" id="xong" ref={box} hidden={!result}>
         <p className="text-chu" role="status">
           {result?.saved
             ? <><b>{result.code ? ui("savedOrder", { code: result.code }) : ui("savedDealer")}</b> {ui("savedHint")}</>
@@ -177,7 +177,7 @@ export function OrderForm() {
         <div className="nut">
           {/* chép xong thì link mở Zalo ở thẻ mới */}
           <a className="btn mt-3" href="https://zalo.me/0919506676" target="_blank" rel="noopener" onClick={copyMessage}>{t("sao_chep_va_mo_zalo")}</a>
-          <button className="btn mt-3 bg-transparent text-la shadow-[inset_0_0_0_2px_var(--la)] hover:bg-[#edf3ea] hover:text-dam" type="button" onClick={copyMessage}>{copy ? ui(copy) : t("sao_chep")}</button>
+          <button className="btn mt-3 bg-transparent text-la shadow-[inset_0_0_0_2px_var(--la)] hover:bg-[#f3efe2] hover:text-dam" type="button" onClick={copyMessage}>{copy ? ui(copy) : t("sao_chep")}</button>
         </div>
       </div>
     </div>

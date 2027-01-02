@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { DishWipe } from "@/components/DishWipe";
 import { HeroSwitch } from "@/components/HeroSwitch";
 import { ProductGrid } from "@/components/ProductGrid";
+import { Showcase } from "@/components/Showcase";
 import { BothBottles } from "@/components/BothBottles";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">) {
@@ -43,6 +44,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
             ))}
           </ul>
         </section>
+      <Showcase />
       <DishWipe />
       <ProductGrid products={products} />
         <section className="grid grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] items-center gap-[7vw] px-(--le) py-[clamp(72px,10vw,150px)] max-[701px]:grid-cols-[minmax(0,1fr)] max-[701px]:gap-10">

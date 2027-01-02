@@ -20,7 +20,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
       <ul className="mt-6 grid grid-cols-2 gap-6 max-[701px]:grid-cols-[minmax(0,1fr)] max-[701px]:gap-3.5">
         {LINES.map((l) => (
           <li key={l.line}>
-            <a className="grid h-60 grid-cols-[minmax(0,1fr)_40%] items-center overflow-hidden rounded-[10px] bg-linear-to-b from-[#edf4ea] to-[#dce9d8] pl-8 no-underline max-[701px]:h-[170px] max-[701px]:pl-5" href={`${list}#loai-${l.line}`}>
+            <a className="grid h-60 grid-cols-[minmax(0,1fr)_40%] items-center overflow-hidden rounded-[10px] bg-linear-to-b from-[#f7f4ea] to-[#ebe5d2] pl-8 no-underline max-[701px]:h-[170px] max-[701px]:pl-5" href={`${list}#loai-${l.line}`}>
               <div>
                 <h3>{t(l.name)}</h3>
                 <p className="mt-1.5 mb-2.5">{ui("productCount", { n: products.filter((p) => p.line === l.line).length })}</p>
